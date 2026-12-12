@@ -31,16 +31,37 @@ function daysFromToday(days) {
 
 /* Free photos (Unsplash & Pexels licences). We only keep the photo id and build
    a 1600px-wide URL. Any image link (https://...) also works for "image". */
+
+export const aiApiUrl = "http://localhost:8000";
+export const recommendationsLimit = 6;
+export const similarEventsLimit = 4;
 function unsplash(id) {
-  return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=1600&q=80";
+  return (
+    "https://images.unsplash.com/photo-" +
+    id +
+    "?auto=format&fit=crop&w=1600&q=80"
+  );
 }
 function pexels(id) {
-  return "https://images.pexels.com/photos/" + id + "/pexels-photo-" + id + ".jpeg?auto=compress&cs=tinysrgb&w=1600";
+  return (
+    "https://images.pexels.com/photos/" +
+    id +
+    "/pexels-photo-" +
+    id +
+    ".jpeg?auto=compress&cs=tinysrgb&w=1600"
+  );
 }
 
 export const appName = "YallaWin";
 
-export const categories = ["Workshop", "Music", "Nightlife", "Sports", "Tech", "Adventure"];
+export const categories = [
+  "Workshop",
+  "Music",
+  "Nightlife",
+  "Sports",
+  "Tech",
+  "Adventure",
+];
 
 /* Colours + emoji used to draw a cover when an event has no image (or the photo can't load). */
 export const categoryThemes = {
@@ -55,36 +76,96 @@ export const categoryThemes = {
 /* Photos suggested in "Create event" (Cover photo → Suggested), by category. */
 export const photoLibrary = {
   Nightlife: [
-    { id: "night-lasers", label: "Laser club", url: unsplash("1578736641330-3155e606cd40") },
-    { id: "night-crowd", label: "Dance floor", url: unsplash("1485889397316-8393dd065127") },
-    { id: "night-red", label: "Red stage", url: unsplash("1578946956849-3b335519f039") },
+    {
+      id: "night-lasers",
+      label: "Laser club",
+      url: unsplash("1578736641330-3155e606cd40"),
+    },
+    {
+      id: "night-crowd",
+      label: "Dance floor",
+      url: unsplash("1485889397316-8393dd065127"),
+    },
+    {
+      id: "night-red",
+      label: "Red stage",
+      url: unsplash("1578946956849-3b335519f039"),
+    },
     { id: "night-beach", label: "Beach party", url: pexels("207896") },
-    { id: "night-cinema", label: "Cinema night", url: unsplash("1730303904327-493e7889f5c7") },
+    {
+      id: "night-cinema",
+      label: "Cinema night",
+      url: unsplash("1730303904327-493e7889f5c7"),
+    },
   ],
   Music: [
-    { id: "music-sax", label: "Saxophone", url: unsplash("1499314722718-0827eb4deb71") },
-    { id: "music-singer", label: "Live singer", url: unsplash("1763964062626-063ceec3100a") },
-    { id: "music-concert", label: "Concert", url: unsplash("1768405031181-33bb016e2fbb") },
-    { id: "music-dance", label: "Dancing", url: unsplash("1652492892191-487055a9b6bd") },
+    {
+      id: "music-sax",
+      label: "Saxophone",
+      url: unsplash("1499314722718-0827eb4deb71"),
+    },
+    {
+      id: "music-singer",
+      label: "Live singer",
+      url: unsplash("1763964062626-063ceec3100a"),
+    },
+    {
+      id: "music-concert",
+      label: "Concert",
+      url: unsplash("1768405031181-33bb016e2fbb"),
+    },
+    {
+      id: "music-dance",
+      label: "Dancing",
+      url: unsplash("1652492892191-487055a9b6bd"),
+    },
   ],
   Tech: [
     { id: "tech-talk", label: "Keynote", url: pexels("1708936") },
-    { id: "tech-stage", label: "Speaker", url: unsplash("1760420940953-3958ad9f6287") },
-    { id: "tech-laptops", label: "Hack session", url: unsplash("1641951820920-c90394aef512") },
+    {
+      id: "tech-stage",
+      label: "Speaker",
+      url: unsplash("1760420940953-3958ad9f6287"),
+    },
+    {
+      id: "tech-laptops",
+      label: "Hack session",
+      url: unsplash("1641951820920-c90394aef512"),
+    },
   ],
   Sports: [
-    { id: "sport-volley", label: "Beach volley", url: unsplash("1725828120196-93020e53481f") },
+    {
+      id: "sport-volley",
+      label: "Beach volley",
+      url: unsplash("1725828120196-93020e53481f"),
+    },
     { id: "sport-kayak", label: "Kayak", url: pexels("3413678") },
-    { id: "sport-hike", label: "Hiking", url: unsplash("1757380971719-a937d6eb4f83") },
+    {
+      id: "sport-hike",
+      label: "Hiking",
+      url: unsplash("1757380971719-a937d6eb4f83"),
+    },
   ],
   Workshop: [
-    { id: "work-wheel", label: "Pottery wheel", url: unsplash("1519233181562-35b0b8bb2b1d") },
+    {
+      id: "work-wheel",
+      label: "Pottery wheel",
+      url: unsplash("1519233181562-35b0b8bb2b1d"),
+    },
     { id: "work-clay", label: "Clay hands", url: pexels("8063876") },
-    { id: "work-games", label: "Board games", url: unsplash("1659434567031-a98e1187a9e3") },
+    {
+      id: "work-games",
+      label: "Board games",
+      url: unsplash("1659434567031-a98e1187a9e3"),
+    },
     { id: "work-books", label: "Books & café", url: pexels("1675666") },
   ],
   Adventure: [
-    { id: "adv-hike", label: "Sunrise hike", url: unsplash("1757380971719-a937d6eb4f83") },
+    {
+      id: "adv-hike",
+      label: "Sunrise hike",
+      url: unsplash("1757380971719-a937d6eb4f83"),
+    },
     { id: "adv-kayak", label: "Sea kayak", url: pexels("3413678") },
     { id: "adv-clean", label: "Clean-up", url: pexels("7656995") },
   ],
@@ -102,7 +183,14 @@ export const reviewTags = [
 ];
 
 /* Text shown under the stars while writing a review. */
-export const ratingLabels = ["", "Bad", "Not great", "Okay", "Great", "Amazing"];
+export const ratingLabels = [
+  "",
+  "Bad",
+  "Not great",
+  "Okay",
+  "Great",
+  "Amazing",
+];
 
 /* YallaWin keeps 5% of the ticket revenue of organizations. */
 export const platformFeeRate = 0.05;
@@ -115,9 +203,24 @@ export const maxTicketsPerBooking = 10;
 
 /* Payment methods of the checkout. */
 export const paymentMethods = [
-  { key: "card", label: "Card", icon: "wallet", hint: "Visa, Mastercard or e-Dinar" },
-  { key: "d17", label: "D17", icon: "ticketPlain", hint: "Pay with the D17 app" },
-  { key: "door", label: "Pay at door", icon: "pin", hint: "Pay cash when you arrive" },
+  {
+    key: "card",
+    label: "Card",
+    icon: "wallet",
+    hint: "Visa, Mastercard or e-Dinar",
+  },
+  {
+    key: "d17",
+    label: "D17",
+    icon: "ticketPlain",
+    hint: "Pay with the D17 app",
+  },
+  {
+    key: "door",
+    label: "Pay at door",
+    icon: "pin",
+    hint: "Pay cash when you arrive",
+  },
 ];
 
 /* Steps of the checkout page. */
@@ -127,7 +230,11 @@ export const checkoutSteps = ["Tickets", "Your details", "Payment"];
 export const demoAccounts = {
   user: { email: "sarra@example.com", password: "Sarra2026" },
   admin: { email: "admin@yallawin.tn", password: "Admin2026" },
-  org: { email: "contact@follamour.tn", password: "Follamour2026", organizationId: "ORG-FOLLAMOUR-2041" },
+  org: {
+    email: "contact@follamour.tn",
+    password: "Follamour2026",
+    organizationId: "ORG-FOLLAMOUR-2041",
+  },
 };
 
 /* ===================== 2. MENUS & TABS ====================== */
@@ -320,16 +427,32 @@ export const adminPayoutTabs = [
 /* Settings the admin can change for the whole website (Admin › Site settings). */
 export const siteSettings = {
   announcementOn: true,
-  announcement: "🎄 Holiday season is here — new events added every week in Gammarth & La Marsa.",
+  announcement:
+    "🎄 Holiday season is here — new events added every week in Gammarth & La Marsa.",
   serviceFeePerTicket: 2,
   platformFeeRate: 0.05,
 };
 
 /* First lines of the admin activity log (newest first). Every admin action adds a line. */
 export const adminActivity = [
-  { id: "act-3", icon: "building", text: "New organization application: Medina Beats Collective", date: daysFromToday(-1) },
-  { id: "act-2", icon: "payouts", text: "Payout request from Foll'Amour (5 890 TND)", date: daysFromToday(-3) },
-  { id: "act-1", icon: "check", text: "Payout to Foll'Amour marked as paid", date: daysFromToday(-60) },
+  {
+    id: "act-3",
+    icon: "building",
+    text: "New organization application: Medina Beats Collective",
+    date: daysFromToday(-1),
+  },
+  {
+    id: "act-2",
+    icon: "payouts",
+    text: "Payout request from Foll'Amour (5 890 TND)",
+    date: daysFromToday(-3),
+  },
+  {
+    id: "act-1",
+    icon: "check",
+    text: "Payout to Foll'Amour marked as paid",
+    date: daysFromToday(-60),
+  },
 ];
 
 /* ========================= 3. USERS ========================= */
@@ -355,7 +478,12 @@ export const users = [
     bio: "Weekend hiker, jazz lover, always up for a pottery class.",
     photo: "",
     twoStep: true,
-    payout: { holder: "Sarra Ben Ali", bank: "Attijari Bank", rib: "04 018 0001234567 0932", schedule: "event" },
+    payout: {
+      holder: "Sarra Ben Ali",
+      bank: "Attijari Bank",
+      rib: "04 018 0001234567 0932",
+      schedule: "event",
+    },
     phone: "+216 22 345 678",
     phoneVerified: true,
     interests: ["Music", "Nightlife", "Adventure"],
@@ -483,7 +611,11 @@ export const organizations = [
     logo: "",
     cover: unsplash("1578736641330-3155e606cd40"),
     eventTypes: ["Nightlife", "Music", "Workshop"],
-    bank: { holder: "Foll'Amour SARL", name: "Banque de Tunisie", rib: "08 006 0123456789 4417" },
+    bank: {
+      holder: "Foll'Amour SARL",
+      name: "Banque de Tunisie",
+      rib: "08 006 0123456789 4417",
+    },
     payoutSchedule: "event",
     documents: {
       rne: { name: "extrait_RNE_follamour.pdf", size: 1258291 },
@@ -581,7 +713,8 @@ export const events = [
     hostUserId: null,
     title: "AI Summit",
     category: "Tech",
-    description: "Talks, demos and networking with builders from the Tunisian tech scene.",
+    description:
+      "Talks, demos and networking with builders from the Tunisian tech scene.",
     image: pexels("1708936"),
     imageFocus: 50,
     date: daysFromToday(4),
@@ -637,7 +770,8 @@ export const events = [
     hostUserId: null,
     title: "Jazz-in",
     category: "Music",
-    description: "Live music in an intimate setting. Come early for the best spots.",
+    description:
+      "Live music in an intimate setting. Come early for the best spots.",
     image: unsplash("1499314722718-0827eb4deb71"),
     imageFocus: 50,
     date: daysFromToday(16),
@@ -694,7 +828,8 @@ export const events = [
     hostUserId: null,
     title: "Open Mic Night",
     category: "Music",
-    description: "Live music in an intimate setting. Come early for the best spots.",
+    description:
+      "Live music in an intimate setting. Come early for the best spots.",
     image: unsplash("1763964062626-063ceec3100a"),
     imageFocus: 50,
     date: daysFromToday(27),
@@ -704,7 +839,14 @@ export const events = [
     address: "Route de la Corniche, Gammarth 2078",
     lineup: [],
     tiers: [
-      { id: "tier-openmic-ga", name: "General", description: "Free drink included", price: 15, quantity: 80, sold: 31 },
+      {
+        id: "tier-openmic-ga",
+        name: "General",
+        description: "Free drink included",
+        price: 15,
+        quantity: 80,
+        sold: 31,
+      },
     ],
     status: "published",
     createdAt: daysFromToday(-45),
@@ -726,7 +868,14 @@ export const events = [
     address: "Route de la Corniche, Gammarth 2078",
     lineup: [],
     tiers: [
-      { id: "tier-pottery-ga", name: "General", description: "Clay, tools and tea", price: 30, quantity: 16, sold: 0 },
+      {
+        id: "tier-pottery-ga",
+        name: "General",
+        description: "Clay, tools and tea",
+        price: 30,
+        quantity: 16,
+        sold: 0,
+      },
       {
         id: "tier-pottery-1",
         name: "With a friend (×2)",
@@ -745,7 +894,8 @@ export const events = [
     hostUserId: null,
     title: "Rooftop Cinema Night",
     category: "Nightlife",
-    description: "A night of non-stop music, great people and the best sound system in town.",
+    description:
+      "A night of non-stop music, great people and the best sound system in town.",
     image: unsplash("1730303904327-493e7889f5c7"),
     imageFocus: 50,
     date: daysFromToday(35),
@@ -755,7 +905,14 @@ export const events = [
     address: "Route de la Corniche, Gammarth 2078",
     lineup: [],
     tiers: [
-      { id: "tier-cinema-ga", name: "General", description: "Blanket and popcorn", price: 25, quantity: 60, sold: 0 },
+      {
+        id: "tier-cinema-ga",
+        name: "General",
+        description: "Blanket and popcorn",
+        price: 25,
+        quantity: 60,
+        sold: 0,
+      },
     ],
     status: "draft",
     createdAt: daysFromToday(-45),
@@ -766,7 +923,8 @@ export const events = [
     hostUserId: null,
     title: "Fabrika Fest'12",
     category: "Nightlife",
-    description: "A night of non-stop music, great people and the best sound system in town.",
+    description:
+      "A night of non-stop music, great people and the best sound system in town.",
     image: unsplash("1485889397316-8393dd065127"),
     imageFocus: 50,
     date: daysFromToday(-366),
@@ -794,7 +952,8 @@ export const events = [
     hostUserId: null,
     title: "Garage Session #4",
     category: "Music",
-    description: "Live music in an intimate setting. Come early for the best spots.",
+    description:
+      "Live music in an intimate setting. Come early for the best spots.",
     image: unsplash("1768405031181-33bb016e2fbb"),
     imageFocus: 50,
     date: daysFromToday(-23),
@@ -803,7 +962,16 @@ export const events = [
     venue: "The Garage, La Marsa",
     address: "Avenue Habib Bourguiba, La Marsa 2070",
     lineup: [],
-    tiers: [{ id: "tier-garage4-ga", name: "General", description: "", price: 20, quantity: 150, sold: 150 }],
+    tiers: [
+      {
+        id: "tier-garage4-ga",
+        name: "General",
+        description: "",
+        price: 20,
+        quantity: 150,
+        sold: 150,
+      },
+    ],
     status: "published",
     createdAt: daysFromToday(-68),
   },
@@ -813,7 +981,8 @@ export const events = [
     hostUserId: null,
     title: "Halloween Rave",
     category: "Nightlife",
-    description: "A night of non-stop music, great people and the best sound system in town.",
+    description:
+      "A night of non-stop music, great people and the best sound system in town.",
     image: unsplash("1578946956849-3b335519f039"),
     imageFocus: 50,
     date: daysFromToday(-25),
@@ -822,7 +991,16 @@ export const events = [
     venue: "Fabrika, La Marsa",
     address: "Avenue Habib Bourguiba, La Marsa 2070",
     lineup: [],
-    tiers: [{ id: "tier-halloween-ga", name: "General", description: "", price: 35, quantity: 300, sold: 287 }],
+    tiers: [
+      {
+        id: "tier-halloween-ga",
+        name: "General",
+        description: "",
+        price: 35,
+        quantity: 300,
+        sold: 287,
+      },
+    ],
     status: "published",
     createdAt: daysFromToday(-70),
   },
@@ -832,7 +1010,8 @@ export const events = [
     hostUserId: null,
     title: "Garage Session #3",
     category: "Music",
-    description: "Live music in an intimate setting. Come early for the best spots.",
+    description:
+      "Live music in an intimate setting. Come early for the best spots.",
     image: unsplash("1768405031181-33bb016e2fbb"),
     imageFocus: 50,
     date: daysFromToday(-55),
@@ -841,7 +1020,16 @@ export const events = [
     venue: "The Garage, La Marsa",
     address: "Avenue Habib Bourguiba, La Marsa 2070",
     lineup: [],
-    tiers: [{ id: "tier-garage3-ga", name: "General", description: "", price: 20, quantity: 150, sold: 142 }],
+    tiers: [
+      {
+        id: "tier-garage3-ga",
+        name: "General",
+        description: "",
+        price: 20,
+        quantity: 150,
+        sold: 142,
+      },
+    ],
     status: "published",
     createdAt: daysFromToday(-100),
   },
@@ -860,7 +1048,16 @@ export const events = [
     venue: "Korbous beach, Nabeul",
     address: "Korbous 8061, Nabeul",
     lineup: [],
-    tiers: [{ id: "tier-kayak-ga", name: "General", description: "", price: 40, quantity: 30, sold: 30 }],
+    tiers: [
+      {
+        id: "tier-kayak-ga",
+        name: "General",
+        description: "",
+        price: 40,
+        quantity: 30,
+        sold: 30,
+      },
+    ],
     status: "published",
     createdAt: daysFromToday(-107),
   },
@@ -870,7 +1067,8 @@ export const events = [
     hostUserId: null,
     title: "Coding Dojo",
     category: "Tech",
-    description: "Talks, demos and networking with builders from the Tunisian tech scene.",
+    description:
+      "Talks, demos and networking with builders from the Tunisian tech scene.",
     image: unsplash("1641951820920-c90394aef512"),
     imageFocus: 50,
     date: daysFromToday(-70),
@@ -879,7 +1077,16 @@ export const events = [
     venue: "Foll'Amour Hall, Les Berges du Lac",
     address: "Rue du Lac Turkana, Les Berges du Lac 1053",
     lineup: [],
-    tiers: [{ id: "tier-dojo-ga", name: "Free entry", description: "", price: 0, quantity: 50, sold: 46 }],
+    tiers: [
+      {
+        id: "tier-dojo-ga",
+        name: "Free entry",
+        description: "",
+        price: 0,
+        quantity: 50,
+        sold: 46,
+      },
+    ],
     status: "published",
     createdAt: daysFromToday(-115),
   },
@@ -889,7 +1096,8 @@ export const events = [
     hostUserId: null,
     title: "Summer Closing Party",
     category: "Nightlife",
-    description: "A night of non-stop music, great people and the best sound system in town.",
+    description:
+      "A night of non-stop music, great people and the best sound system in town.",
     image: pexels("207896"),
     imageFocus: 50,
     date: daysFromToday(-85),
@@ -898,7 +1106,16 @@ export const events = [
     venue: "Plage de Gammarth",
     address: "Plage de Gammarth, Gammarth 2078",
     lineup: [],
-    tiers: [{ id: "tier-closing-ga", name: "General", description: "", price: 40, quantity: 350, sold: 340 }],
+    tiers: [
+      {
+        id: "tier-closing-ga",
+        name: "General",
+        description: "",
+        price: 40,
+        quantity: 350,
+        sold: 340,
+      },
+    ],
     status: "published",
     createdAt: daysFromToday(-130),
   },
@@ -908,7 +1125,8 @@ export const events = [
     hostUserId: null,
     title: "Salsa Social",
     category: "Music",
-    description: "Live music in an intimate setting. Come early for the best spots.",
+    description:
+      "Live music in an intimate setting. Come early for the best spots.",
     image: unsplash("1652492892191-487055a9b6bd"),
     imageFocus: 50,
     date: daysFromToday(-90),
@@ -917,7 +1135,16 @@ export const events = [
     venue: "Foll'Amour terrace, Gammarth",
     address: "Route de la Corniche, Gammarth 2078",
     lineup: [],
-    tiers: [{ id: "tier-salsa-ga", name: "General", description: "", price: 15, quantity: 100, sold: 84 }],
+    tiers: [
+      {
+        id: "tier-salsa-ga",
+        name: "General",
+        description: "",
+        price: 15,
+        quantity: 100,
+        sold: 84,
+      },
+    ],
     status: "published",
     createdAt: daysFromToday(-135),
   },
@@ -927,7 +1154,8 @@ export const events = [
     hostUserId: null,
     title: "Startup Night Tunis",
     category: "Tech",
-    description: "Talks, demos and networking with builders from the Tunisian tech scene.",
+    description:
+      "Talks, demos and networking with builders from the Tunisian tech scene.",
     image: unsplash("1760420940953-3958ad9f6287"),
     imageFocus: 50,
     date: daysFromToday(-130),
@@ -936,7 +1164,16 @@ export const events = [
     venue: "Foll'Amour Hall, Les Berges du Lac",
     address: "Rue du Lac Turkana, Les Berges du Lac 1053",
     lineup: [],
-    tiers: [{ id: "tier-startup-ga", name: "General", description: "", price: 25, quantity: 200, sold: 176 }],
+    tiers: [
+      {
+        id: "tier-startup-ga",
+        name: "General",
+        description: "",
+        price: 25,
+        quantity: 200,
+        sold: 176,
+      },
+    ],
     status: "published",
     createdAt: daysFromToday(-175),
   },
@@ -946,7 +1183,8 @@ export const events = [
     hostUserId: null,
     title: "Jazz-in",
     category: "Music",
-    description: "Live music in an intimate setting. Come early for the best spots.",
+    description:
+      "Live music in an intimate setting. Come early for the best spots.",
     image: unsplash("1499314722718-0827eb4deb71"),
     imageFocus: 50,
     date: daysFromToday(-340),
@@ -955,7 +1193,16 @@ export const events = [
     venue: "Foll'Amour terrace, Gammarth",
     address: "Route de la Corniche, Gammarth 2078",
     lineup: [],
-    tiers: [{ id: "tier-jazz25-ga", name: "General", description: "", price: 30, quantity: 120, sold: 118 }],
+    tiers: [
+      {
+        id: "tier-jazz25-ga",
+        name: "General",
+        description: "",
+        price: 30,
+        quantity: 120,
+        sold: 118,
+      },
+    ],
     status: "published",
     createdAt: daysFromToday(-385),
   },
@@ -965,7 +1212,8 @@ export const events = [
     hostUserId: "usr-ines",
     title: "Pottery for Beginners",
     category: "Workshop",
-    description: "A relaxed first pottery class: learn to centre clay on the wheel and leave with your own bowl.",
+    description:
+      "A relaxed first pottery class: learn to centre clay on the wheel and leave with your own bowl.",
     image: pexels("8063876"),
     imageFocus: 50,
     date: daysFromToday(-8),
@@ -993,7 +1241,8 @@ export const events = [
     hostUserId: "usr-sarra",
     title: "Board Game Sunday",
     category: "Workshop",
-    description: "Bring a friend or come alone: 40+ board games, good coffee and new people every Sunday.",
+    description:
+      "Bring a friend or come alone: 40+ board games, good coffee and new people every Sunday.",
     image: unsplash("1659434567031-a98e1187a9e3"),
     imageFocus: 50,
     date: daysFromToday(12),
@@ -1021,7 +1270,8 @@ export const events = [
     hostUserId: "usr-sarra",
     title: "Beach Cleanup La Marsa",
     category: "Adventure",
-    description: "Two hours to clean our favourite beach, then breakfast together. Free, everyone is welcome.",
+    description:
+      "Two hours to clean our favourite beach, then breakfast together. Free, everyone is welcome.",
     image: pexels("7656995"),
     imageFocus: 50,
     date: daysFromToday(-20),
@@ -1049,7 +1299,8 @@ export const events = [
     hostUserId: "usr-sarra",
     title: "Book Club: Tunisian Authors",
     category: "Workshop",
-    description: 'This month we read "Ali and Nino". Tea and pastries included.',
+    description:
+      'This month we read "Ali and Nino". Tea and pastries included.',
     image: pexels("1675666"),
     imageFocus: 50,
     date: daysFromToday(30),
@@ -1058,7 +1309,16 @@ export const events = [
     venue: "Librairie Al Kitab, Mutuelleville",
     address: "Avenue de la Liberté, Tunis 1002",
     lineup: [],
-    tiers: [{ id: "tier-bookclub-ga", name: "Seat", description: "", price: 0, quantity: 15, sold: 0 }],
+    tiers: [
+      {
+        id: "tier-bookclub-ga",
+        name: "Seat",
+        description: "",
+        price: 0,
+        quantity: 15,
+        sold: 0,
+      },
+    ],
     status: "draft",
     createdAt: daysFromToday(-45),
   },
@@ -1962,7 +2222,10 @@ export const reviews = [
     rating: 5,
     tags: ["Great music", "Smooth entry", "Venue"],
     text: "Incredible lineup and the venue was magical. Entry was smooth with the QR ticket, will be back next year!",
-    reply: { text: "Thank you Sarra! The 13th edition is even bigger, see you there 🎉", date: daysFromToday(-1) },
+    reply: {
+      text: "Thank you Sarra! The 13th edition is even bigger, see you there 🎉",
+      date: daysFromToday(-1),
+    },
     date: daysFromToday(-2),
   },
   {
@@ -2028,7 +2291,10 @@ export const reviews = [
     rating: 5,
     tags: ["Great music", "Smooth entry"],
     text: "Amazing night, the crowd and the music were perfect. Already waiting for the next one!",
-    reply: { text: "Thank you so much for coming, see you at the next one!", date: daysFromToday(-32) },
+    reply: {
+      text: "Thank you so much for coming, see you at the next one!",
+      date: daysFromToday(-32),
+    },
     date: daysFromToday(-33),
   },
   {
@@ -2039,7 +2305,10 @@ export const reviews = [
     rating: 5,
     tags: ["Venue", "Well organized"],
     text: "Super well organized from start to finish. Worth every dinar.",
-    reply: { text: "Thanks for the kind words, we are glad you enjoyed it!", date: daysFromToday(-18) },
+    reply: {
+      text: "Thanks for the kind words, we are glad you enjoyed it!",
+      date: daysFromToday(-18),
+    },
     date: daysFromToday(-19),
   },
   {
@@ -2075,7 +2344,10 @@ export const reviews = [
     rating: 5,
     tags: ["Great music"],
     text: "Loved every minute. The lineup was on point.",
-    reply: { text: "Thank you so much for coming, see you at the next one!", date: daysFromToday(-17) },
+    reply: {
+      text: "Thank you so much for coming, see you at the next one!",
+      date: daysFromToday(-17),
+    },
     date: daysFromToday(-18),
   },
   {
@@ -2086,7 +2358,10 @@ export const reviews = [
     rating: 5,
     tags: ["Great music", "Smooth entry"],
     text: "Amazing night, the crowd and the music were perfect. Already waiting for the next one!",
-    reply: { text: "Thanks for the kind words, we are glad you enjoyed it!", date: daysFromToday(-35) },
+    reply: {
+      text: "Thanks for the kind words, we are glad you enjoyed it!",
+      date: daysFromToday(-35),
+    },
     date: daysFromToday(-36),
   },
   {
@@ -2111,7 +2386,10 @@ export const reviews = [
     rating: 3,
     tags: ["Venue"],
     text: "Nice idea, but it started almost an hour late.",
-    reply: { text: "Merci! It means a lot to the whole team.", date: daysFromToday(-42) },
+    reply: {
+      text: "Merci! It means a lot to the whole team.",
+      date: daysFromToday(-42),
+    },
     date: daysFromToday(-43),
   },
   {
@@ -2133,7 +2411,10 @@ export const reviews = [
     rating: 3,
     tags: ["Venue"],
     text: "Nice idea, but it started almost an hour late.",
-    reply: { text: "Thanks for the kind words, we are glad you enjoyed it!", date: daysFromToday(-15) },
+    reply: {
+      text: "Thanks for the kind words, we are glad you enjoyed it!",
+      date: daysFromToday(-15),
+    },
     date: daysFromToday(-16),
   },
   {
@@ -2158,7 +2439,10 @@ export const reviews = [
     rating: 5,
     tags: ["Venue", "Well organized"],
     text: "Super well organized from start to finish. Worth every dinar.",
-    reply: { text: "Merci! It means a lot to the whole team.", date: daysFromToday(-17) },
+    reply: {
+      text: "Merci! It means a lot to the whole team.",
+      date: daysFromToday(-17),
+    },
     date: daysFromToday(-18),
   },
   {
@@ -2169,7 +2453,10 @@ export const reviews = [
     rating: 5,
     tags: ["Great music", "Venue"],
     text: "Best event I have been to this year. The venue is stunning.",
-    reply: { text: "Thank you so much for coming, see you at the next one!", date: daysFromToday(-21) },
+    reply: {
+      text: "Thank you so much for coming, see you at the next one!",
+      date: daysFromToday(-21),
+    },
     date: daysFromToday(-22),
   },
   {
@@ -2205,7 +2492,10 @@ export const reviews = [
     rating: 5,
     tags: ["Great music", "Smooth entry"],
     text: "Amazing night, the crowd and the music were perfect. Already waiting for the next one!",
-    reply: { text: "Merci! It means a lot to the whole team.", date: daysFromToday(-29) },
+    reply: {
+      text: "Merci! It means a lot to the whole team.",
+      date: daysFromToday(-29),
+    },
     date: daysFromToday(-30),
   },
   {
@@ -2216,7 +2506,10 @@ export const reviews = [
     rating: 4,
     tags: ["Venue", "Parking"],
     text: "Great music and venue. Parking was a little hard to find.",
-    reply: { text: "Thank you so much for coming, see you at the next one!", date: daysFromToday(-50) },
+    reply: {
+      text: "Thank you so much for coming, see you at the next one!",
+      date: daysFromToday(-50),
+    },
     date: daysFromToday(-51),
   },
   {
@@ -2227,7 +2520,10 @@ export const reviews = [
     rating: 4,
     tags: ["Great music"],
     text: "Very nice evening, would have loved a longer set from the headliner.",
-    reply: { text: "Thanks for the kind words, we are glad you enjoyed it!", date: daysFromToday(-31) },
+    reply: {
+      text: "Thanks for the kind words, we are glad you enjoyed it!",
+      date: daysFromToday(-31),
+    },
     date: daysFromToday(-32),
   },
   {
@@ -2249,7 +2545,10 @@ export const reviews = [
     rating: 5,
     tags: ["Great music"],
     text: "Loved every minute. The lineup was on point.",
-    reply: { text: "Merci! It means a lot to the whole team.", date: daysFromToday(-16) },
+    reply: {
+      text: "Merci! It means a lot to the whole team.",
+      date: daysFromToday(-16),
+    },
     date: daysFromToday(-17),
   },
   {
@@ -2260,7 +2559,10 @@ export const reviews = [
     rating: 4,
     tags: ["Great music"],
     text: "Very nice evening, would have loved a longer set from the headliner.",
-    reply: { text: "Thank you so much for coming, see you at the next one!", date: daysFromToday(-12) },
+    reply: {
+      text: "Thank you so much for coming, see you at the next one!",
+      date: daysFromToday(-12),
+    },
     date: daysFromToday(-13),
   },
   {
@@ -2307,7 +2609,10 @@ export const reviews = [
     rating: 4,
     tags: ["Great music", "Crowded bar"],
     text: "Really good event, just a bit crowded near the bar.",
-    reply: { text: "Thank you so much for coming, see you at the next one!", date: daysFromToday(-49) },
+    reply: {
+      text: "Thank you so much for coming, see you at the next one!",
+      date: daysFromToday(-49),
+    },
     date: daysFromToday(-50),
   },
   {
@@ -2318,7 +2623,10 @@ export const reviews = [
     rating: 5,
     tags: ["Great music", "Smooth entry"],
     text: "Amazing night, the crowd and the music were perfect. Already waiting for the next one!",
-    reply: { text: "Thanks for the kind words, we are glad you enjoyed it!", date: daysFromToday(-21) },
+    reply: {
+      text: "Thanks for the kind words, we are glad you enjoyed it!",
+      date: daysFromToday(-21),
+    },
     date: daysFromToday(-22),
   },
   {
@@ -2343,7 +2651,10 @@ export const reviews = [
     rating: 4,
     tags: ["Great music", "Crowded bar"],
     text: "Really good event, just a bit crowded near the bar.",
-    reply: { text: "Merci! It means a lot to the whole team.", date: daysFromToday(-38) },
+    reply: {
+      text: "Merci! It means a lot to the whole team.",
+      date: daysFromToday(-38),
+    },
     date: daysFromToday(-39),
   },
   {
@@ -2365,7 +2676,10 @@ export const reviews = [
     rating: 5,
     tags: ["Great music"],
     text: "Loved every minute. The lineup was on point.",
-    reply: { text: "Thanks for the kind words, we are glad you enjoyed it!", date: daysFromToday(-18) },
+    reply: {
+      text: "Thanks for the kind words, we are glad you enjoyed it!",
+      date: daysFromToday(-18),
+    },
     date: daysFromToday(-19),
   },
   {
@@ -2390,7 +2704,10 @@ export const reviews = [
     rating: 5,
     tags: ["Venue", "Well organized"],
     text: "Super well organized from start to finish. Worth every dinar.",
-    reply: { text: "Merci! It means a lot to the whole team.", date: daysFromToday(-19) },
+    reply: {
+      text: "Merci! It means a lot to the whole team.",
+      date: daysFromToday(-19),
+    },
     date: daysFromToday(-20),
   },
   {
@@ -2401,7 +2718,10 @@ export const reviews = [
     rating: 5,
     tags: ["Great music", "Venue"],
     text: "Best event I have been to this year. The venue is stunning.",
-    reply: { text: "Thank you so much for coming, see you at the next one!", date: daysFromToday(-23) },
+    reply: {
+      text: "Thank you so much for coming, see you at the next one!",
+      date: daysFromToday(-23),
+    },
     date: daysFromToday(-24),
   },
   {
@@ -2460,7 +2780,7 @@ export const payouts = [
     net: 5890,
     status: "processing",
     date: daysFromToday(-3),
-  }
+  },
 ];
 
 /* =================== 9. ORGANIZATION SIGN-UP =================== */
@@ -2475,7 +2795,14 @@ export const orgTypes = [
   { key: "collective", label: "Collective" },
 ];
 
-export const orgEventTypes = ["Nightlife", "Music", "Food", "Sports", "Workshops", "Tech"];
+export const orgEventTypes = [
+  "Nightlife",
+  "Music",
+  "Food",
+  "Sports",
+  "Workshops",
+  "Tech",
+];
 
 /* These event types need a venue permit. */
 export const permitEventTypes = ["Nightlife", "Sports"];

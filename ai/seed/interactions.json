@@ -1,0 +1,62 @@
+[
+  {
+    "_id": "int-YW-4807-view",
+    "userId": "usr-sarra",
+    "eventId": "evt-fabrika13",
+    "type": "view",
+    "source": "seed",
+    "createdAt": {
+      "$date": "2026-11-06T11:00:00Z"
+    }
+  },
+  {
+    "_id": "int-YW-5120-view",
+    "userId": "usr-sarra",
+    "eventId": "evt-openmic",
+    "type": "view",
+    "source": "seed",
+    "createdAt": {
+      "$date": "2026-12-05T11:00:00Z"
+    }
+  },
+  {
+    "_id": "int-YW-3911-view",
+    "userId": "usr-sarra",
+    "eventId": "evt-garage4",
+    "type": "view",
+    "source": "seed",
+    "createdAt": {
+      "$date": "2026-11-01T11:00:00Z"
+    }
+  },
+  {
+    "_id": "int-YW-3702-view",
+    "userId": "usr-sarra",
+    "eventId": "evt-pottery-beginners",
+    "type": "view",
+    "source": "seed",
+    "createdAt": {
+      "$date": "2026-11-26T11:00:00Z"
+    }
+  },
+  {
+    "_id": "int-YW-1208-view",
+    "userId": "usr-sarra",
+    "eventId": "evt-fabrika12",
+    "type": "view",
+    "source": "seed",
+    "createdAt": {
+      "$date": "2025-11-26T11:00:00Z"
+    }
+  },
+  {
+    "_id": "int-YW-6001-view",
+    "userId": "usr-ines",
+    "eventId": "evt-boardgames",
+    "type": "view",
+    "source": "seed",
+    "createdAt": {
+      "$date": "2026-12-08T11:00:00Z"
+    }
+  }
+]

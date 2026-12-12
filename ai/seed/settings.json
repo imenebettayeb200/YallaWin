@@ -1,0 +1,19 @@
+[
+  {
+    "_id": "site",
+    "appName": "YallaWin",
+    "categories": [
+      "Workshop",
+      "Music",
+      "Nightlife",
+      "Sports",
+      "Tech",
+      "Adventure"
+    ],
+    "platformFeeRate": 0.05,
+    "serviceFeePerTicket": 2,
+    "maxTicketsPerBooking": 10,
+    "announcementOn": true,
+    "announcement": "🎄 Holiday season is here — new events added every week in Gammarth & La Marsa."
+  }
+]

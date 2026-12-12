@@ -1,0 +1,14 @@
+/* Add at the end of src/styles/pages.css */
+.for-you {
+  margin: 40px auto 0;
+}
+.for-you-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.for-you-reason {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted, rgba(255, 255, 255, 0.7));
+}

@@ -1,0 +1,14 @@
+{
+  "name": "yallawin-db-seed",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Builds the MongoDB seed files (./seed) from the front end's src/Data.js.",
+  "scripts": {
+    "seed:build": "node scripts/build-seed.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "bson": "^6.10.0"
+  }
+}

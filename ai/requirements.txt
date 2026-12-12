@@ -1,0 +1,7 @@
+pymongo>=4.10
+python-dotenv>=1.0
+fastapi>=0.115
+uvicorn[standard]>=0.32
+httpx>=0.27   # used by tests/test_api.py
+# only for tests/test_offline.py (a fake in-memory MongoDB, no Atlas needed)
+mongomock>=4.3

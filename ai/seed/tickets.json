@@ -1,0 +1,1010 @@
+[
+  {
+    "_id": "YW-4807",
+    "userId": "usr-sarra",
+    "eventId": "evt-fabrika13",
+    "tierId": "tier-fabrika13-ga",
+    "qty": 2,
+    "price": 45,
+    "fee": 4,
+    "total": 94,
+    "payment": "card",
+    "name": "Sarra Ben Ali",
+    "email": "sarra@example.com",
+    "phone": "+216 22 345 678",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-07T00:00:00Z"
+    }
+  },
+  {
+    "_id": "YW-5120",
+    "userId": "usr-sarra",
+    "eventId": "evt-openmic",
+    "tierId": "tier-openmic-ga",
+    "qty": 1,
+    "price": 15,
+    "fee": 2,
+    "total": 17,
+    "payment": "d17",
+    "name": "Sarra Ben Ali",
+    "email": "sarra@example.com",
+    "phone": "+216 22 345 678",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-12-06T00:00:00Z"
+    }
+  },
+  {
+    "_id": "YW-3911",
+    "userId": "usr-sarra",
+    "eventId": "evt-garage4",
+    "tierId": "tier-garage4-ga",
+    "qty": 1,
+    "price": 20,
+    "fee": 2,
+    "total": 22,
+    "payment": "card",
+    "name": "Sarra Ben Ali",
+    "email": "sarra@example.com",
+    "phone": "+216 22 345 678",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "YW-3702",
+    "userId": "usr-sarra",
+    "eventId": "evt-pottery-beginners",
+    "tierId": "tier-pottery-beginners-ga",
+    "qty": 1,
+    "price": 25,
+    "fee": 2,
+    "total": 27,
+    "payment": "door",
+    "name": "Sarra Ben Ali",
+    "email": "sarra@example.com",
+    "phone": "+216 22 345 678",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-27T00:00:00Z"
+    }
+  },
+  {
+    "_id": "YW-1208",
+    "userId": "usr-sarra",
+    "eventId": "evt-fabrika12",
+    "tierId": "tier-fabrika12-ga",
+    "qty": 2,
+    "price": 37,
+    "fee": 4,
+    "total": 78,
+    "payment": "card",
+    "name": "Sarra Ben Ali",
+    "email": "sarra@example.com",
+    "phone": "+216 22 345 678",
+    "status": "confirmed",
+    "date": {
+      "$date": "2025-11-27T00:00:00Z"
+    }
+  },
+  {
+    "_id": "YW-6001",
+    "userId": "usr-ines",
+    "eventId": "evt-boardgames",
+    "tierId": "tier-boardgames-ga",
+    "qty": 2,
+    "price": 10,
+    "fee": 4,
+    "total": 24,
+    "payment": "card",
+    "name": "Ines Mansour",
+    "email": "ines@example.com",
+    "phone": "+216 98 112 233",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-12-09T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1060",
+    "userId": null,
+    "eventId": "evt-fabrika13",
+    "tierId": "tier-fabrika13-ga",
+    "qty": 18,
+    "price": 45,
+    "fee": 0,
+    "total": 810,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-13T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1059",
+    "userId": null,
+    "eventId": "evt-openmic",
+    "tierId": "tier-openmic-ga",
+    "qty": 19,
+    "price": 15,
+    "fee": 0,
+    "total": 285,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-14T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1058",
+    "userId": null,
+    "eventId": "evt-sunrise",
+    "tierId": "tier-sunrise-ga",
+    "qty": 28,
+    "price": 20,
+    "fee": 0,
+    "total": 560,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-15T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1057",
+    "userId": null,
+    "eventId": "evt-jazzin",
+    "tierId": "tier-jazzin-ga",
+    "qty": 24,
+    "price": 30,
+    "fee": 0,
+    "total": 720,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-16T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1056",
+    "userId": null,
+    "eventId": "evt-aisummit",
+    "tierId": "tier-aisummit-ga",
+    "qty": 31,
+    "price": 30,
+    "fee": 0,
+    "total": 930,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-17T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1055",
+    "userId": null,
+    "eventId": "evt-fabrika13",
+    "tierId": "tier-fabrika13-ga",
+    "qty": 30,
+    "price": 45,
+    "fee": 0,
+    "total": 1350,
+    "payment": "door",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-18T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1054",
+    "userId": null,
+    "eventId": "evt-openmic",
+    "tierId": "tier-openmic-ga",
+    "qty": 26,
+    "price": 15,
+    "fee": 0,
+    "total": 390,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-19T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1053",
+    "userId": null,
+    "eventId": "evt-sunrise",
+    "tierId": "tier-sunrise-ga",
+    "qty": 30,
+    "price": 20,
+    "fee": 0,
+    "total": 600,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-20T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1052",
+    "userId": null,
+    "eventId": "evt-jazzin",
+    "tierId": "tier-jazzin-ga",
+    "qty": 23,
+    "price": 30,
+    "fee": 0,
+    "total": 690,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-21T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1051",
+    "userId": null,
+    "eventId": "evt-aisummit",
+    "tierId": "tier-aisummit-ga",
+    "qty": 24,
+    "price": 30,
+    "fee": 0,
+    "total": 720,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-22T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1050",
+    "userId": null,
+    "eventId": "evt-fabrika13",
+    "tierId": "tier-fabrika13-ga",
+    "qty": 18,
+    "price": 45,
+    "fee": 0,
+    "total": 810,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-23T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1049",
+    "userId": null,
+    "eventId": "evt-openmic",
+    "tierId": "tier-openmic-ga",
+    "qty": 16,
+    "price": 15,
+    "fee": 0,
+    "total": 240,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-24T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1048",
+    "userId": null,
+    "eventId": "evt-sunrise",
+    "tierId": "tier-sunrise-ga",
+    "qty": 18,
+    "price": 20,
+    "fee": 0,
+    "total": 360,
+    "payment": "door",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-25T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1047",
+    "userId": null,
+    "eventId": "evt-jazzin",
+    "tierId": "tier-jazzin-ga",
+    "qty": 21,
+    "price": 30,
+    "fee": 0,
+    "total": 630,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-26T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1046",
+    "userId": null,
+    "eventId": "evt-aisummit",
+    "tierId": "tier-aisummit-ga",
+    "qty": 14,
+    "price": 30,
+    "fee": 0,
+    "total": 420,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-27T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1045",
+    "userId": null,
+    "eventId": "evt-fabrika13",
+    "tierId": "tier-fabrika13-ga",
+    "qty": 17,
+    "price": 45,
+    "fee": 0,
+    "total": 765,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-28T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1044",
+    "userId": null,
+    "eventId": "evt-openmic",
+    "tierId": "tier-openmic-ga",
+    "qty": 24,
+    "price": 15,
+    "fee": 0,
+    "total": 360,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-29T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1043",
+    "userId": null,
+    "eventId": "evt-sunrise",
+    "tierId": "tier-sunrise-ga",
+    "qty": 30,
+    "price": 20,
+    "fee": 0,
+    "total": 600,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-30T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1042",
+    "userId": null,
+    "eventId": "evt-jazzin",
+    "tierId": "tier-jazzin-ga",
+    "qty": 30,
+    "price": 30,
+    "fee": 0,
+    "total": 900,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-10-31T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1041",
+    "userId": null,
+    "eventId": "evt-aisummit",
+    "tierId": "tier-aisummit-ga",
+    "qty": 31,
+    "price": 30,
+    "fee": 0,
+    "total": 930,
+    "payment": "door",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-01T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1040",
+    "userId": null,
+    "eventId": "evt-fabrika13",
+    "tierId": "tier-fabrika13-ga",
+    "qty": 40,
+    "price": 45,
+    "fee": 0,
+    "total": 1800,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1039",
+    "userId": null,
+    "eventId": "evt-openmic",
+    "tierId": "tier-openmic-ga",
+    "qty": 31,
+    "price": 15,
+    "fee": 0,
+    "total": 465,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-03T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1038",
+    "userId": null,
+    "eventId": "evt-sunrise",
+    "tierId": "tier-sunrise-ga",
+    "qty": 41,
+    "price": 20,
+    "fee": 0,
+    "total": 820,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-04T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1037",
+    "userId": null,
+    "eventId": "evt-jazzin",
+    "tierId": "tier-jazzin-ga",
+    "qty": 34,
+    "price": 30,
+    "fee": 0,
+    "total": 1020,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-05T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1036",
+    "userId": null,
+    "eventId": "evt-aisummit",
+    "tierId": "tier-aisummit-ga",
+    "qty": 31,
+    "price": 30,
+    "fee": 0,
+    "total": 930,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-06T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1035",
+    "userId": null,
+    "eventId": "evt-fabrika13",
+    "tierId": "tier-fabrika13-ga",
+    "qty": 29,
+    "price": 45,
+    "fee": 0,
+    "total": 1305,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-07T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1034",
+    "userId": null,
+    "eventId": "evt-openmic",
+    "tierId": "tier-openmic-ga",
+    "qty": 28,
+    "price": 15,
+    "fee": 0,
+    "total": 420,
+    "payment": "door",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-08T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1033",
+    "userId": null,
+    "eventId": "evt-sunrise",
+    "tierId": "tier-sunrise-ga",
+    "qty": 31,
+    "price": 20,
+    "fee": 0,
+    "total": 620,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-09T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1032",
+    "userId": null,
+    "eventId": "evt-jazzin",
+    "tierId": "tier-jazzin-ga",
+    "qty": 22,
+    "price": 30,
+    "fee": 0,
+    "total": 660,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-10T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1031",
+    "userId": null,
+    "eventId": "evt-aisummit",
+    "tierId": "tier-aisummit-ga",
+    "qty": 25,
+    "price": 30,
+    "fee": 0,
+    "total": 750,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-11T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1030",
+    "userId": null,
+    "eventId": "evt-fabrika13",
+    "tierId": "tier-fabrika13-ga",
+    "qty": 25,
+    "price": 45,
+    "fee": 0,
+    "total": 1125,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-12T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1029",
+    "userId": null,
+    "eventId": "evt-openmic",
+    "tierId": "tier-openmic-ga",
+    "qty": 23,
+    "price": 15,
+    "fee": 0,
+    "total": 345,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-13T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1028",
+    "userId": null,
+    "eventId": "evt-sunrise",
+    "tierId": "tier-sunrise-ga",
+    "qty": 26,
+    "price": 20,
+    "fee": 0,
+    "total": 520,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-14T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1027",
+    "userId": null,
+    "eventId": "evt-jazzin",
+    "tierId": "tier-jazzin-ga",
+    "qty": 24,
+    "price": 30,
+    "fee": 0,
+    "total": 720,
+    "payment": "door",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-15T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1026",
+    "userId": null,
+    "eventId": "evt-aisummit",
+    "tierId": "tier-aisummit-ga",
+    "qty": 27,
+    "price": 30,
+    "fee": 0,
+    "total": 810,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-16T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1025",
+    "userId": null,
+    "eventId": "evt-fabrika13",
+    "tierId": "tier-fabrika13-ga",
+    "qty": 32,
+    "price": 45,
+    "fee": 0,
+    "total": 1440,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-17T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1024",
+    "userId": null,
+    "eventId": "evt-openmic",
+    "tierId": "tier-openmic-ga",
+    "qty": 40,
+    "price": 15,
+    "fee": 0,
+    "total": 600,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-18T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1023",
+    "userId": null,
+    "eventId": "evt-sunrise",
+    "tierId": "tier-sunrise-ga",
+    "qty": 40,
+    "price": 20,
+    "fee": 0,
+    "total": 800,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-19T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1022",
+    "userId": null,
+    "eventId": "evt-jazzin",
+    "tierId": "tier-jazzin-ga",
+    "qty": 40,
+    "price": 30,
+    "fee": 0,
+    "total": 1200,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-20T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1021",
+    "userId": null,
+    "eventId": "evt-aisummit",
+    "tierId": "tier-aisummit-ga",
+    "qty": 44,
+    "price": 30,
+    "fee": 0,
+    "total": 1320,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-21T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1020",
+    "userId": null,
+    "eventId": "evt-fabrika13",
+    "tierId": "tier-fabrika13-ga",
+    "qty": 42,
+    "price": 45,
+    "fee": 0,
+    "total": 1890,
+    "payment": "door",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-22T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1019",
+    "userId": null,
+    "eventId": "evt-openmic",
+    "tierId": "tier-openmic-ga",
+    "qty": 39,
+    "price": 15,
+    "fee": 0,
+    "total": 585,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-23T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1018",
+    "userId": null,
+    "eventId": "evt-sunrise",
+    "tierId": "tier-sunrise-ga",
+    "qty": 42,
+    "price": 20,
+    "fee": 0,
+    "total": 840,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-24T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1017",
+    "userId": null,
+    "eventId": "evt-jazzin",
+    "tierId": "tier-jazzin-ga",
+    "qty": 38,
+    "price": 30,
+    "fee": 0,
+    "total": 1140,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-25T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1016",
+    "userId": null,
+    "eventId": "evt-aisummit",
+    "tierId": "tier-aisummit-ga",
+    "qty": 31,
+    "price": 30,
+    "fee": 0,
+    "total": 930,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-26T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1015",
+    "userId": null,
+    "eventId": "evt-fabrika13",
+    "tierId": "tier-fabrika13-ga",
+    "qty": 32,
+    "price": 45,
+    "fee": 0,
+    "total": 1440,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-27T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1014",
+    "userId": null,
+    "eventId": "evt-openmic",
+    "tierId": "tier-openmic-ga",
+    "qty": 30,
+    "price": 15,
+    "fee": 0,
+    "total": 450,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-28T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1013",
+    "userId": null,
+    "eventId": "evt-sunrise",
+    "tierId": "tier-sunrise-ga",
+    "qty": 33,
+    "price": 20,
+    "fee": 0,
+    "total": 660,
+    "payment": "door",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-29T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1012",
+    "userId": null,
+    "eventId": "evt-jazzin",
+    "tierId": "tier-jazzin-ga",
+    "qty": 32,
+    "price": 30,
+    "fee": 0,
+    "total": 960,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-11-30T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1011",
+    "userId": null,
+    "eventId": "evt-aisummit",
+    "tierId": "tier-aisummit-ga",
+    "qty": 29,
+    "price": 30,
+    "fee": 0,
+    "total": 870,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-12-01T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1010",
+    "userId": null,
+    "eventId": "evt-fabrika13",
+    "tierId": "tier-fabrika13-ga",
+    "qty": 39,
+    "price": 45,
+    "fee": 0,
+    "total": 1755,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-12-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1009",
+    "userId": null,
+    "eventId": "evt-openmic",
+    "tierId": "tier-openmic-ga",
+    "qty": 33,
+    "price": 15,
+    "fee": 0,
+    "total": 495,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-12-03T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1008",
+    "userId": null,
+    "eventId": "evt-sunrise",
+    "tierId": "tier-sunrise-ga",
+    "qty": 40,
+    "price": 20,
+    "fee": 0,
+    "total": 800,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-12-04T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1007",
+    "userId": null,
+    "eventId": "evt-jazzin",
+    "tierId": "tier-jazzin-ga",
+    "qty": 46,
+    "price": 30,
+    "fee": 0,
+    "total": 1380,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-12-05T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1006",
+    "userId": null,
+    "eventId": "evt-aisummit",
+    "tierId": "tier-aisummit-ga",
+    "qty": 42,
+    "price": 30,
+    "fee": 0,
+    "total": 1260,
+    "payment": "door",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-12-06T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1005",
+    "userId": null,
+    "eventId": "evt-fabrika13",
+    "tierId": "tier-fabrika13-ga",
+    "qty": 81,
+    "price": 45,
+    "fee": 0,
+    "total": 3645,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-12-07T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1004",
+    "userId": null,
+    "eventId": "evt-openmic",
+    "tierId": "tier-openmic-ga",
+    "qty": 74,
+    "price": 15,
+    "fee": 0,
+    "total": 1110,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-12-08T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1003",
+    "userId": null,
+    "eventId": "evt-sunrise",
+    "tierId": "tier-sunrise-ga",
+    "qty": 85,
+    "price": 20,
+    "fee": 0,
+    "total": 1700,
+    "payment": "d17",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-12-09T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1002",
+    "userId": null,
+    "eventId": "evt-jazzin",
+    "tierId": "tier-jazzin-ga",
+    "qty": 84,
+    "price": 30,
+    "fee": 0,
+    "total": 2520,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-12-10T00:00:00Z"
+    }
+  },
+  {
+    "_id": "S-1001",
+    "userId": null,
+    "eventId": "evt-aisummit",
+    "tierId": "tier-aisummit-ga",
+    "qty": 77,
+    "price": 30,
+    "fee": 0,
+    "total": 2310,
+    "payment": "card",
+    "status": "confirmed",
+    "date": {
+      "$date": "2026-12-11T00:00:00Z"
+    }
+  }
+]

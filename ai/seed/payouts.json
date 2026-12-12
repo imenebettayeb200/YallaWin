@@ -1,0 +1,60 @@
+[
+  {
+    "_id": "pay-1",
+    "orgId": "org-follamour",
+    "eventIds": [
+      "evt-fabrika12"
+    ],
+    "gross": 14800,
+    "fee": 740,
+    "net": 14060,
+    "status": "paid",
+    "date": {
+      "$date": "2025-12-18T00:00:00Z"
+    }
+  },
+  {
+    "_id": "pay-2",
+    "orgId": "org-follamour",
+    "eventIds": [
+      "evt-startup",
+      "evt-salsa"
+    ],
+    "gross": 5660,
+    "fee": 283,
+    "net": 5377,
+    "status": "paid",
+    "date": {
+      "$date": "2026-09-20T00:00:00Z"
+    }
+  },
+  {
+    "_id": "pay-3",
+    "orgId": "org-follamour",
+    "eventIds": [
+      "evt-closing",
+      "evt-kayak"
+    ],
+    "gross": 14800,
+    "fee": 740,
+    "net": 14060,
+    "status": "paid",
+    "date": {
+      "$date": "2026-10-18T00:00:00Z"
+    }
+  },
+  {
+    "_id": "pay-4",
+    "orgId": "org-follamour",
+    "eventIds": [
+      "evt-halloween"
+    ],
+    "gross": 6200,
+    "fee": 310,
+    "net": 5890,
+    "status": "processing",
+    "date": {
+      "$date": "2026-12-09T00:00:00Z"
+    }
+  }
+]

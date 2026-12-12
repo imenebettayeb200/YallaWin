@@ -273,8 +273,10 @@ a.event-row {
   display: grid;
   place-items: center;
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 /
+      28px 28px,
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 28px
+      28px,
     linear-gradient(135deg, #1b2a55, #102040);
 }
 .map-pin {
@@ -404,7 +406,11 @@ a.event-row {
   width: 100%;
   padding: 16px 22px 16px 16px;
   border-radius: 22px;
-  background: linear-gradient(135deg, rgba(30, 30, 38, 0.94), rgba(14, 14, 20, 0.94));
+  background: linear-gradient(
+    135deg,
+    rgba(30, 30, 38, 0.94),
+    rgba(14, 14, 20, 0.94)
+  );
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.45),
@@ -1133,4 +1139,19 @@ a.event-row {
   background: linear-gradient(90deg, #10b981, #a3e635);
   color: #03130d;
   font-weight: 700;
+}
+
+/* Add at the end of src/styles/pages.css */
+.for-you {
+  margin: 40px auto 0;
+}
+.for-you-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.for-you-reason {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted, rgba(255, 255, 255, 0.7));
 }

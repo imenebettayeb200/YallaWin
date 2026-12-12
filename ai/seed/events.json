@@ -1,0 +1,876 @@
+[
+  {
+    "_id": "evt-fabrika13",
+    "featured": true,
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Fabrika Fest'13",
+    "category": "Nightlife",
+    "description": "The 13th edition of Fabrika returns to Foll'Amour for one long night of house, afro and melodic techno under the Gammarth sky. Expect immersive light installations, a sunrise closing set and food trucks from local favourites. Doors open at 8 PM; last entry at midnight.",
+    "image": "https://images.unsplash.com/photo-1578736641330-3155e606cd40?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-12-15T00:00:00Z"
+    },
+    "startTime": "20:00",
+    "endTime": "04:00",
+    "venue": "Foll'Amour, Gammarth",
+    "address": "Route de la Corniche, Gammarth 2078",
+    "lineup": [
+      "Amine K.",
+      "Nour b2b Skander",
+      "Sunset Collective",
+      "DJ Fabrika"
+    ],
+    "tiers": [
+      {
+        "id": "tier-fabrika13-ga",
+        "name": "General admission",
+        "description": "Access to all stages",
+        "price": 45,
+        "quantity": 400,
+        "sold": 368
+      },
+      {
+        "id": "tier-fabrika13-1",
+        "name": "VIP",
+        "description": "Fast-lane entry, VIP deck & 1 drink",
+        "price": 90,
+        "quantity": 40,
+        "sold": 31
+      },
+      {
+        "id": "tier-fabrika13-2",
+        "name": "Early bird",
+        "description": "Limited first release",
+        "price": 35,
+        "quantity": 100,
+        "sold": 100
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-12-15T19:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-12-16T03:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-aisummit",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "AI Summit",
+    "category": "Tech",
+    "description": "Talks, demos and networking with builders from the Tunisian tech scene.",
+    "image": "https://images.pexels.com/photos/1708936/pexels-photo-1708936.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-12-16T00:00:00Z"
+    },
+    "startTime": "16:30",
+    "endTime": "21:00",
+    "venue": "Foll'Amour Hall, Les Berges du Lac",
+    "address": "Rue du Lac Turkana, Les Berges du Lac 1053",
+    "lineup": [
+      "Tunisia AI Society",
+      "Open-source panel",
+      "Startup demos"
+    ],
+    "tiers": [
+      {
+        "id": "tier-aisummit-ga",
+        "name": "General",
+        "description": "Talks, demos and networking",
+        "price": 30,
+        "quantity": 250,
+        "sold": 182
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-12-16T15:30:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-12-16T20:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-torh",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Torh Volley f Bhar",
+    "category": "Sports",
+    "description": "Friendly games, good vibes and a sunset by the sea.",
+    "image": "https://images.unsplash.com/photo-1725828120196-93020e53481f?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-12-22T00:00:00Z"
+    },
+    "startTime": "16:30",
+    "endTime": "19:30",
+    "venue": "Plage de Gammarth",
+    "address": "Plage de Gammarth, Gammarth 2078",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-torh-ga",
+        "name": "Player spot",
+        "description": "One player in a team of 4",
+        "price": 0,
+        "quantity": 60,
+        "sold": 57
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-12-22T15:30:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-12-22T18:30:00Z"
+    }
+  },
+  {
+    "_id": "evt-jazzin",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Jazz-in",
+    "category": "Music",
+    "description": "Live music in an intimate setting. Come early for the best spots.",
+    "image": "https://images.unsplash.com/photo-1499314722718-0827eb4deb71?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-12-28T00:00:00Z"
+    },
+    "startTime": "20:00",
+    "endTime": "23:30",
+    "venue": "Foll'Amour terrace, Gammarth",
+    "address": "Route de la Corniche, Gammarth 2078",
+    "lineup": [
+      "Yasmine Quartet",
+      "Hedi Trio"
+    ],
+    "tiers": [
+      {
+        "id": "tier-jazzin-ga",
+        "name": "General",
+        "description": "Seat at the terrace",
+        "price": 30,
+        "quantity": 120,
+        "sold": 120
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-12-28T19:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-12-28T22:30:00Z"
+    }
+  },
+  {
+    "_id": "evt-sunrise",
+    "featured": true,
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Sunrise Hike: Zaghouan",
+    "category": "Adventure",
+    "description": "Get outside and explore. Transport and guide included.",
+    "image": "https://images.unsplash.com/photo-1757380971719-a937d6eb4f83?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-12-30T00:00:00Z"
+    },
+    "startTime": "06:00",
+    "endTime": "13:00",
+    "venue": "Zaghouan Mountain, Zaghouan",
+    "address": "Temple des Eaux, Zaghouan 1100",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-sunrise-ga",
+        "name": "General",
+        "description": "Transport from Tunis + guide",
+        "price": 20,
+        "quantity": 40,
+        "sold": 24
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-12-30T05:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-12-30T12:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-openmic",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Open Mic Night",
+    "category": "Music",
+    "description": "Live music in an intimate setting. Come early for the best spots.",
+    "image": "https://images.unsplash.com/photo-1763964062626-063ceec3100a?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2027-01-08T00:00:00Z"
+    },
+    "startTime": "21:00",
+    "endTime": "00:30",
+    "venue": "Foll'Amour terrace, Gammarth",
+    "address": "Route de la Corniche, Gammarth 2078",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-openmic-ga",
+        "name": "General",
+        "description": "Free drink included",
+        "price": 15,
+        "quantity": 80,
+        "sold": 31
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2027-01-08T20:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2027-01-08T23:30:00Z"
+    }
+  },
+  {
+    "_id": "evt-pottery",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Sunset Pottery Session",
+    "category": "Workshop",
+    "description": "Get your hands dirty at golden hour. A beginner-friendly wheel session on our terrace. Clay, tools and tea included.",
+    "image": "https://images.unsplash.com/photo-1519233181562-35b0b8bb2b1d?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2027-01-02T00:00:00Z"
+    },
+    "startTime": "16:00",
+    "endTime": "19:00",
+    "venue": "Foll'Amour terrace, Gammarth",
+    "address": "Route de la Corniche, Gammarth 2078",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-pottery-ga",
+        "name": "General",
+        "description": "Clay, tools and tea",
+        "price": 30,
+        "quantity": 16,
+        "sold": 0
+      },
+      {
+        "id": "tier-pottery-1",
+        "name": "With a friend (×2)",
+        "description": "Two seats side by side",
+        "price": 55,
+        "quantity": 4,
+        "sold": 0
+      }
+    ],
+    "status": "draft",
+    "createdAt": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2027-01-02T15:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2027-01-02T18:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-cinema",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Rooftop Cinema Night",
+    "category": "Nightlife",
+    "description": "A night of non-stop music, great people and the best sound system in town.",
+    "image": "https://images.unsplash.com/photo-1730303904327-493e7889f5c7?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2027-01-16T00:00:00Z"
+    },
+    "startTime": "19:30",
+    "endTime": "22:30",
+    "venue": "Foll'Amour rooftop, Gammarth",
+    "address": "Route de la Corniche, Gammarth 2078",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-cinema-ga",
+        "name": "General",
+        "description": "Blanket and popcorn",
+        "price": 25,
+        "quantity": 60,
+        "sold": 0
+      }
+    ],
+    "status": "draft",
+    "createdAt": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2027-01-16T18:30:00Z"
+    },
+    "endsAt": {
+      "$date": "2027-01-16T21:30:00Z"
+    }
+  },
+  {
+    "_id": "evt-fabrika12",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Fabrika Fest'12",
+    "category": "Nightlife",
+    "description": "A night of non-stop music, great people and the best sound system in town.",
+    "image": "https://images.unsplash.com/photo-1485889397316-8393dd065127?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2025-12-11T00:00:00Z"
+    },
+    "startTime": "20:00",
+    "endTime": "04:00",
+    "venue": "Foll'Amour, Gammarth",
+    "address": "Route de la Corniche, Gammarth 2078",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-fabrika12-ga",
+        "name": "General admission",
+        "description": "Access to all stages",
+        "price": 37,
+        "quantity": 400,
+        "sold": 400
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2025-10-27T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2025-12-11T19:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2025-12-12T03:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-garage4",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Garage Session #4",
+    "category": "Music",
+    "description": "Live music in an intimate setting. Come early for the best spots.",
+    "image": "https://images.unsplash.com/photo-1768405031181-33bb016e2fbb?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-11-19T00:00:00Z"
+    },
+    "startTime": "21:00",
+    "endTime": "01:00",
+    "venue": "The Garage, La Marsa",
+    "address": "Avenue Habib Bourguiba, La Marsa 2070",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-garage4-ga",
+        "name": "General",
+        "description": "",
+        "price": 20,
+        "quantity": 150,
+        "sold": 150
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-10-05T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-11-19T20:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-11-20T00:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-halloween",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Halloween Rave",
+    "category": "Nightlife",
+    "description": "A night of non-stop music, great people and the best sound system in town.",
+    "image": "https://images.unsplash.com/photo-1578946956849-3b335519f039?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-11-17T00:00:00Z"
+    },
+    "startTime": "22:00",
+    "endTime": "04:00",
+    "venue": "Fabrika, La Marsa",
+    "address": "Avenue Habib Bourguiba, La Marsa 2070",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-halloween-ga",
+        "name": "General",
+        "description": "",
+        "price": 35,
+        "quantity": 300,
+        "sold": 287
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-10-03T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-11-17T21:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-11-18T03:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-garage3",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Garage Session #3",
+    "category": "Music",
+    "description": "Live music in an intimate setting. Come early for the best spots.",
+    "image": "https://images.unsplash.com/photo-1768405031181-33bb016e2fbb?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-10-18T00:00:00Z"
+    },
+    "startTime": "21:00",
+    "endTime": "01:00",
+    "venue": "The Garage, La Marsa",
+    "address": "Avenue Habib Bourguiba, La Marsa 2070",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-garage3-ga",
+        "name": "General",
+        "description": "",
+        "price": 20,
+        "quantity": 150,
+        "sold": 142
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-09-03T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-10-18T20:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-10-19T00:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-kayak",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Kayak Korbous",
+    "category": "Adventure",
+    "description": "Get outside and explore. Transport and guide included.",
+    "image": "https://images.pexels.com/photos/3413678/pexels-photo-3413678.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-10-11T00:00:00Z"
+    },
+    "startTime": "08:00",
+    "endTime": "15:00",
+    "venue": "Korbous beach, Nabeul",
+    "address": "Korbous 8061, Nabeul",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-kayak-ga",
+        "name": "General",
+        "description": "",
+        "price": 40,
+        "quantity": 30,
+        "sold": 30
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-08-27T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-10-11T07:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-10-11T14:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-dojo",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Coding Dojo",
+    "category": "Tech",
+    "description": "Talks, demos and networking with builders from the Tunisian tech scene.",
+    "image": "https://images.unsplash.com/photo-1641951820920-c90394aef512?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-10-03T00:00:00Z"
+    },
+    "startTime": "10:00",
+    "endTime": "17:00",
+    "venue": "Foll'Amour Hall, Les Berges du Lac",
+    "address": "Rue du Lac Turkana, Les Berges du Lac 1053",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-dojo-ga",
+        "name": "Free entry",
+        "description": "",
+        "price": 0,
+        "quantity": 50,
+        "sold": 46
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-08-19T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-10-03T09:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-10-03T16:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-closing",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Summer Closing Party",
+    "category": "Nightlife",
+    "description": "A night of non-stop music, great people and the best sound system in town.",
+    "image": "https://images.pexels.com/photos/207896/pexels-photo-207896.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-09-18T00:00:00Z"
+    },
+    "startTime": "21:00",
+    "endTime": "04:00",
+    "venue": "Plage de Gammarth",
+    "address": "Plage de Gammarth, Gammarth 2078",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-closing-ga",
+        "name": "General",
+        "description": "",
+        "price": 40,
+        "quantity": 350,
+        "sold": 340
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-08-04T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-09-18T20:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-09-19T03:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-salsa",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Salsa Social",
+    "category": "Music",
+    "description": "Live music in an intimate setting. Come early for the best spots.",
+    "image": "https://images.unsplash.com/photo-1652492892191-487055a9b6bd?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-09-13T00:00:00Z"
+    },
+    "startTime": "20:00",
+    "endTime": "00:00",
+    "venue": "Foll'Amour terrace, Gammarth",
+    "address": "Route de la Corniche, Gammarth 2078",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-salsa-ga",
+        "name": "General",
+        "description": "",
+        "price": 15,
+        "quantity": 100,
+        "sold": 84
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-07-30T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-09-13T19:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-09-13T23:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-startup",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Startup Night Tunis",
+    "category": "Tech",
+    "description": "Talks, demos and networking with builders from the Tunisian tech scene.",
+    "image": "https://images.unsplash.com/photo-1760420940953-3958ad9f6287?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-08-04T00:00:00Z"
+    },
+    "startTime": "18:00",
+    "endTime": "22:00",
+    "venue": "Foll'Amour Hall, Les Berges du Lac",
+    "address": "Rue du Lac Turkana, Les Berges du Lac 1053",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-startup-ga",
+        "name": "General",
+        "description": "",
+        "price": 25,
+        "quantity": 200,
+        "sold": 176
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-06-20T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-08-04T17:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-08-04T21:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-jazz25",
+    "orgId": "org-follamour",
+    "hostUserId": null,
+    "title": "Jazz-in",
+    "category": "Music",
+    "description": "Live music in an intimate setting. Come early for the best spots.",
+    "image": "https://images.unsplash.com/photo-1499314722718-0827eb4deb71?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-01-06T00:00:00Z"
+    },
+    "startTime": "20:00",
+    "endTime": "23:30",
+    "venue": "Foll'Amour terrace, Gammarth",
+    "address": "Route de la Corniche, Gammarth 2078",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-jazz25-ga",
+        "name": "General",
+        "description": "",
+        "price": 30,
+        "quantity": 120,
+        "sold": 118
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2025-11-22T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-01-06T19:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-01-06T22:30:00Z"
+    }
+  },
+  {
+    "_id": "evt-pottery-beginners",
+    "orgId": null,
+    "hostUserId": "usr-ines",
+    "title": "Pottery for Beginners",
+    "category": "Workshop",
+    "description": "A relaxed first pottery class: learn to centre clay on the wheel and leave with your own bowl.",
+    "image": "https://images.pexels.com/photos/8063876/pexels-photo-8063876.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-12-04T00:00:00Z"
+    },
+    "startTime": "15:00",
+    "endTime": "18:00",
+    "venue": "Clay Studio, Lac 2",
+    "address": "Rue de la Feuille d'Érable, Lac 2 1053",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-pottery-beginners-ga",
+        "name": "General",
+        "description": "Clay and tools included",
+        "price": 25,
+        "quantity": 12,
+        "sold": 12
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-10-20T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-12-04T14:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-12-04T17:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-boardgames",
+    "orgId": null,
+    "hostUserId": "usr-sarra",
+    "title": "Board Game Sunday",
+    "category": "Workshop",
+    "description": "Bring a friend or come alone: 40+ board games, good coffee and new people every Sunday.",
+    "image": "https://images.unsplash.com/photo-1659434567031-a98e1187a9e3?auto=format&fit=crop&w=1600&q=80",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-12-24T00:00:00Z"
+    },
+    "startTime": "15:00",
+    "endTime": "19:00",
+    "venue": "Café Liberté, La Marsa",
+    "address": "Rue Taieb Mhiri, La Marsa 2070",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-boardgames-ga",
+        "name": "Seat",
+        "description": "Games and one coffee included",
+        "price": 10,
+        "quantity": 24,
+        "sold": 9
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-12-24T14:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-12-24T18:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-beach",
+    "orgId": null,
+    "hostUserId": "usr-sarra",
+    "title": "Beach Cleanup La Marsa",
+    "category": "Adventure",
+    "description": "Two hours to clean our favourite beach, then breakfast together. Free, everyone is welcome.",
+    "image": "https://images.pexels.com/photos/7656995/pexels-photo-7656995.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2026-11-22T00:00:00Z"
+    },
+    "startTime": "09:00",
+    "endTime": "12:00",
+    "venue": "Plage de La Marsa",
+    "address": "Corniche de La Marsa 2070",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-beach-ga",
+        "name": "Volunteer",
+        "description": "Gloves and bags provided",
+        "price": 0,
+        "quantity": 40,
+        "sold": 32
+      }
+    ],
+    "status": "published",
+    "createdAt": {
+      "$date": "2026-10-08T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2026-11-22T08:00:00Z"
+    },
+    "endsAt": {
+      "$date": "2026-11-22T11:00:00Z"
+    }
+  },
+  {
+    "_id": "evt-bookclub",
+    "orgId": null,
+    "hostUserId": "usr-sarra",
+    "title": "Book Club: Tunisian Authors",
+    "category": "Workshop",
+    "description": "This month we read \"Ali and Nino\". Tea and pastries included.",
+    "image": "https://images.pexels.com/photos/1675666/pexels-photo-1675666.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "imageFocus": 50,
+    "date": {
+      "$date": "2027-01-11T00:00:00Z"
+    },
+    "startTime": "18:30",
+    "endTime": "20:30",
+    "venue": "Librairie Al Kitab, Mutuelleville",
+    "address": "Avenue de la Liberté, Tunis 1002",
+    "lineup": [],
+    "tiers": [
+      {
+        "id": "tier-bookclub-ga",
+        "name": "Seat",
+        "description": "",
+        "price": 0,
+        "quantity": 15,
+        "sold": 0
+      }
+    ],
+    "status": "draft",
+    "createdAt": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "startsAt": {
+      "$date": "2027-01-11T17:30:00Z"
+    },
+    "endsAt": {
+      "$date": "2027-01-11T19:30:00Z"
+    }
+  }
+]

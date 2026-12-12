@@ -1,0 +1,153 @@
+[
+  {
+    "_id": "usr-sarra",
+    "role": "user",
+    "firstName": "Sarra",
+    "lastName": "Ben Ali",
+    "email": "sarra@example.com",
+    "username": "sarra",
+    "birthDate": {
+      "$date": "1999-04-12T00:00:00Z"
+    },
+    "city": "Tunis",
+    "bio": "Weekend hiker, jazz lover, always up for a pottery class.",
+    "photo": "",
+    "twoStep": true,
+    "payout": {
+      "holder": "Sarra Ben Ali",
+      "bank": "Attijari Bank",
+      "rib": "04 018 0001234567 0932",
+      "schedule": "event"
+    },
+    "phone": "+216 22 345 678",
+    "phoneVerified": true,
+    "interests": [
+      "Music",
+      "Nightlife",
+      "Adventure"
+    ],
+    "likes": [
+      "evt-jazzin",
+      "evt-sunrise"
+    ],
+    "orgId": null,
+    "createdAt": {
+      "$date": "2025-11-27T00:00:00Z"
+    },
+    "passwordHash": "$2a$10$3hzBFC7iphbmT18cVVWqhewAqYBb2.TdBl7/sRgLLY8v9TSH2LA0q",
+    "status": "active"
+  },
+  {
+    "_id": "usr-ines",
+    "role": "user",
+    "firstName": "Ines",
+    "lastName": "Mansour",
+    "email": "ines@example.com",
+    "phone": "+216 98 112 233",
+    "phoneVerified": true,
+    "interests": [
+      "Workshop",
+      "Tech"
+    ],
+    "likes": [],
+    "orgId": null,
+    "createdAt": {
+      "$date": "2026-05-26T00:00:00Z"
+    },
+    "passwordHash": "$2a$10$qhukc8hGN79BXJcvRyyhX.abtd/bM2l1JKmkJ7ZGy2LIazrz9puD.",
+    "status": "active"
+  },
+  {
+    "_id": "usr-follamour",
+    "role": "org",
+    "firstName": "Foll'Amour",
+    "lastName": "",
+    "email": "contact@follamour.tn",
+    "phone": "",
+    "phoneVerified": true,
+    "interests": [],
+    "likes": [],
+    "orgId": "org-follamour",
+    "createdAt": {
+      "$date": "2025-10-18T00:00:00Z"
+    },
+    "passwordHash": "$2a$10$tZu5F5E3W5UTja5rCCPWKOZS4HwpTeqR4HVPWtEaa0EV7T9zin/iW",
+    "status": "active"
+  },
+  {
+    "_id": "usr-admin",
+    "role": "admin",
+    "status": "active",
+    "firstName": "Yasmine",
+    "lastName": "Trabelsi",
+    "title": "Platform administrator",
+    "email": "admin@yallawin.tn",
+    "phone": "+216 71 000 2026",
+    "phoneVerified": true,
+    "interests": [],
+    "likes": [],
+    "orgId": null,
+    "createdAt": {
+      "$date": "2025-07-30T00:00:00Z"
+    },
+    "passwordHash": "$2a$10$OqG0GWmsIEXrBZJ.XbEPVOgqjfu94enOlNSXOIuwIxYaVGTaZm6C2"
+  },
+  {
+    "_id": "usr-karim",
+    "role": "user",
+    "status": "active",
+    "firstName": "Karim",
+    "lastName": "Jaziri",
+    "email": "karim@example.com",
+    "phone": "+216 55 410 220",
+    "phoneVerified": false,
+    "interests": [
+      "Sports",
+      "Tech"
+    ],
+    "likes": [
+      "evt-torh"
+    ],
+    "orgId": null,
+    "createdAt": {
+      "$date": "2026-11-02T00:00:00Z"
+    },
+    "passwordHash": "$2a$10$XmXBqALo4sDGmOr/Gtki3.Se9USi2O5TkQEA/YP5OQvttmuSRHphy"
+  },
+  {
+    "_id": "usr-nour",
+    "role": "user",
+    "status": "suspended",
+    "firstName": "Nour",
+    "lastName": "Gharbi",
+    "email": "nour@example.com",
+    "phone": "",
+    "phoneVerified": false,
+    "interests": [
+      "Nightlife"
+    ],
+    "likes": [],
+    "orgId": null,
+    "createdAt": {
+      "$date": "2026-11-27T00:00:00Z"
+    },
+    "passwordHash": "$2a$10$WmZ4Agrngx3xu9QLaq7u4uDFy/WpPj8sUiBbhunQk45Hh3c0510yS"
+  },
+  {
+    "_id": "usr-medina",
+    "role": "org",
+    "status": "active",
+    "firstName": "Medina Beats Collective",
+    "lastName": "",
+    "email": "hello@medinabeats.tn",
+    "phone": "",
+    "phoneVerified": true,
+    "interests": [],
+    "likes": [],
+    "orgId": "org-medina",
+    "createdAt": {
+      "$date": "2026-12-11T00:00:00Z"
+    },
+    "passwordHash": "$2a$10$7020KnmEO5lS3qb1wAtQ9udNgVHrrJ3pdM7xeE5Ce9SZbPZafZy66"
+  }
+]

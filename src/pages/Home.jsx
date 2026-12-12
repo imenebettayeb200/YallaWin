@@ -1,3 +1,4 @@
+import ForYouRow from "../components/home/ForYouRow";
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import {
@@ -25,14 +26,22 @@ import SearchSummary from "../components/home/SearchSummary";
 import DateStrip from "../components/home/DateStrip";
 import AnnouncementBar from "../components/home/AnnouncementBar";
 
-const defaultFilters = { category: "all", freeOnly: false, city: "all", sort: "soon" };
+const defaultFilters = {
+  category: "all",
+  freeOnly: false,
+  city: "all",
+  sort: "soon",
+};
 
 /* How to sort the list for each "Sort" option. */
 function sortEvents(list, sort) {
   const copy = [...list];
-  if (sort === "popular") return copy.sort((a, b) => eventSold(b) - eventSold(a));
-  if (sort === "price-asc") return copy.sort((a, b) => minPrice(a) - minPrice(b));
-  if (sort === "price-desc") return copy.sort((a, b) => minPrice(b) - minPrice(a));
+  if (sort === "popular")
+    return copy.sort((a, b) => eventSold(b) - eventSold(a));
+  if (sort === "price-asc")
+    return copy.sort((a, b) => minPrice(a) - minPrice(b));
+  if (sort === "price-desc")
+    return copy.sort((a, b) => minPrice(b) - minPrice(a));
   return copy.sort((a, b) => eventStart(a) - eventStart(b));
 }
 
@@ -41,7 +50,15 @@ function sortEvents(list, sort) {
  * and "All events" with search, category chips, Free, City and Sort.
  * "/?q=jazz" opens the page already searching for "jazz" (used by the navbar search on other pages).
  */
-function Home({ user, users, organizations, events, settings, onLogout, onToggleLike }) {
+function Home({
+  user,
+  users,
+  organizations,
+  events,
+  settings,
+  onLogout,
+  onToggleLike,
+}) {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [search, setSearch] = useState(searchParams.get("q") || "");
@@ -60,12 +77,15 @@ function Home({ user, users, organizations, events, settings, onLogout, onToggle
     setSearch(q);
     const timer = setTimeout(() => {
       const section = document.getElementById("all-events");
-      if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (section)
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 50);
     return () => clearTimeout(timer);
   }, [searchParams]);
 
-  const upcoming = events.filter((e) => e.status === "published" && isUpcoming(e));
+  const upcoming = events.filter(
+    (e) => e.status === "published" && isUpcoming(e),
+  );
 
   /* Top picks: events matching the user's interests first, then the most popular. */
   const interests = user ? user.interests : [];
@@ -73,7 +93,8 @@ function Home({ user, users, organizations, events, settings, onLogout, onToggle
     .filter((e) => spotsLeft(e) > 0)
     .sort((a, b) => {
       /* Events pinned by the admin come first. */
-      if (Boolean(a.featured) !== Boolean(b.featured)) return a.featured ? -1 : 1;
+      if (Boolean(a.featured) !== Boolean(b.featured))
+        return a.featured ? -1 : 1;
       const aLiked = interests.includes(a.category) ? 1 : 0;
       const bLiked = interests.includes(b.category) ? 1 : 0;
       if (aLiked !== bLiked) return bLiked - aLiked;
@@ -95,14 +116,19 @@ function Home({ user, users, organizations, events, settings, onLogout, onToggle
     const city = cityOf(e.venue);
     if (city && !cityNames.includes(city)) cityNames.push(city);
   });
-  const cities = [{ key: "all", label: "All cities" }, ...cityNames.sort().map((city) => ({ key: city, label: city }))];
+  const cities = [
+    { key: "all", label: "All cities" },
+    ...cityNames.sort().map((city) => ({ key: city, label: city })),
+  ];
 
   const filtered = sortEvents(
     upcoming.filter((e) => {
       if (day !== "all" && e.date !== day) return false;
-      if (filters.category !== "all" && e.category !== filters.category) return false;
+      if (filters.category !== "all" && e.category !== filters.category)
+        return false;
       if (filters.freeOnly && minPrice(e) !== 0) return false;
-      if (filters.city !== "all" && cityOf(e.venue) !== filters.city) return false;
+      if (filters.city !== "all" && cityOf(e.venue) !== filters.city)
+        return false;
       return matchesSearch(e, search);
     }),
     filters.sort,
@@ -123,18 +149,33 @@ function Home({ user, users, organizations, events, settings, onLogout, onToggle
   return (
     <div className="home-page">
       <Background></Background>
-      <Navbar user={user} events={events} onLogout={onLogout} search={search} onSearch={setSearch}></Navbar>
+      <Navbar
+        user={user}
+        events={events}
+        onLogout={onLogout}
+        search={search}
+        onSearch={setSearch}
+      ></Navbar>
 
       <AnnouncementBar settings={settings}></AnnouncementBar>
 
       <HomeHero user={user} liveCount={upcoming.length}>
-        <TopPicksCarousel events={topPicks} organizations={organizations} users={users}></TopPicksCarousel>
+        <TopPicksCarousel
+          events={topPicks}
+          organizations={organizations}
+          users={users}
+        ></TopPicksCarousel>
       </HomeHero>
 
       <WeekendList events={weekend}></WeekendList>
+      <ForYouRow user={user} events={events} onToggleLike={like}></ForYouRow>
 
       <section className="all-events" id="all-events">
-        <h2>{day === "all" ? "All events" : "Events on " + formatLongDate(day).replace(/ \d{4}$/, "")}</h2>
+        <h2>
+          {day === "all"
+            ? "All events"
+            : "Events on " + formatLongDate(day).replace(/ \d{4}$/, "")}
+        </h2>
         <DateStrip events={upcoming} value={day} onChange={setDay}></DateStrip>
         <SearchInput
           className="search-input home-mobile-search"
@@ -142,9 +183,17 @@ function Home({ user, users, organizations, events, settings, onLogout, onToggle
           value={search}
           onChange={setSearch}
         ></SearchInput>
-        <EventFilters filters={filters} onChange={setFilters} cities={cities}></EventFilters>
+        <EventFilters
+          filters={filters}
+          onChange={setFilters}
+          cities={cities}
+        ></EventFilters>
         {search.trim() && (
-          <SearchSummary text={search.trim()} count={filtered.length} onClear={clearSearch}></SearchSummary>
+          <SearchSummary
+            text={search.trim()}
+            count={filtered.length}
+            onClear={clearSearch}
+          ></SearchSummary>
         )}
         <EventGrid
           events={filtered}

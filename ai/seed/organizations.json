@@ -1,0 +1,102 @@
+[
+  {
+    "_id": "org-follamour",
+    "organizationId": "ORG-FOLLAMOUR-2041",
+    "name": "Foll'Amour",
+    "ownerId": "usr-follamour",
+    "status": "approved",
+    "verified": true,
+    "reviewDueAt": null,
+    "type": "venue",
+    "city": "Gammarth, Tunis",
+    "website": "follamour.tn",
+    "instagram": "@follamour",
+    "bio": "Open-air club and event venue on the Gammarth coast. House, afro and live music nights, workshops and community events.",
+    "contactEmail": "events@follamour.tn",
+    "emailVerified": true,
+    "phone": "+216 71 000 000",
+    "phoneVerified": true,
+    "address": "Route de la Corniche",
+    "postcode": "Gammarth 2078",
+    "defaultCapacity": 400,
+    "legalName": "Foll'Amour SARL",
+    "taxId": "1234567/A/M/000",
+    "approvedAt": {
+      "$date": "2026-03-26T00:00:00Z"
+    },
+    "logo": "",
+    "cover": "https://images.unsplash.com/photo-1578736641330-3155e606cd40?auto=format&fit=crop&w=1600&q=80",
+    "eventTypes": [
+      "Nightlife",
+      "Music",
+      "Workshop"
+    ],
+    "bank": {
+      "holder": "Foll'Amour SARL",
+      "name": "Banque de Tunisie",
+      "rib": "08 006 0123456789 4417"
+    },
+    "payoutSchedule": "event",
+    "documents": {
+      "rne": {
+        "name": "extrait_RNE_follamour.pdf",
+        "size": 1258291
+      },
+      "adminId": {
+        "name": "cin_admin.jpg",
+        "size": 860160
+      },
+      "venuePermit": {
+        "name": "autorisation_lieu.pdf",
+        "size": 524288
+      },
+      "logo": {
+        "name": "logo_follamour.png",
+        "size": 204800
+      }
+    },
+    "createdAt": {
+      "$date": "2025-10-18T00:00:00Z"
+    }
+  },
+  {
+    "_id": "org-medina",
+    "organizationId": null,
+    "name": "Medina Beats Collective",
+    "ownerId": "usr-medina",
+    "status": "pending",
+    "verified": false,
+    "reviewDueAt": null,
+    "submittedAt": null,
+    "type": "ngo",
+    "city": "Medina, Tunis",
+    "website": "medinabeats.tn",
+    "bio": "Live traditional & electronic music nights in the old city.",
+    "contactEmail": "hello@medinabeats.tn",
+    "eventTypes": [
+      "Music",
+      "Nightlife"
+    ],
+    "bank": {
+      "holder": "Medina Beats",
+      "name": ""
+    },
+    "documents": {
+      "rne": {
+        "name": "statuts_association.pdf",
+        "size": 942080
+      },
+      "adminId": {
+        "name": "cin_president.jpg",
+        "size": 712704
+      },
+      "venuePermit": {
+        "name": "autorisation_dar.pdf",
+        "size": 401408
+      }
+    },
+    "createdAt": {
+      "$date": "2026-12-11T00:00:00Z"
+    }
+  }
+]

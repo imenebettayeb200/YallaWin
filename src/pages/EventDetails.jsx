@@ -1,3 +1,5 @@
+import SimilarEvents from "../components/event/SimilarEvents";
+import { sendInteraction } from "../ai";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
@@ -52,11 +54,16 @@ function EventDetails({
   /* New event opened: back to the top, 1 ticket, and update the tab title. */
   useEffect(() => {
     window.scrollTo(0, 0);
+    if (user && event) sendInteraction(user.id, "view", event.id);
     setQty(1);
     if (event) document.title = event.title + " · YallaWin";
   }, [id]);
 
-  const isMine = event && user && (event.hostUserId === user.id || (user.orgId && event.orgId === user.orgId));
+  const isMine =
+    event &&
+    user &&
+    (event.hostUserId === user.id ||
+      (user.orgId && event.orgId === user.orgId));
   if (!event || (event.status === "draft" && !isMine)) {
     return (
       <div className="home-page">
@@ -77,13 +84,26 @@ function EventDetails({
 
   const status = eventStatus(event);
   const host = hostName(event, organizations, users);
-  const org = event.orgId ? organizations.find((o) => o.id === event.orgId) : null;
-  const hostUser = event.hostUserId ? users.find((u) => u.id === event.hostUserId) : null;
-  const verified = org ? org.verified : Boolean(hostUser && hostUser.phoneVerified);
-  const hostEvents = events.filter((e) => e.status === "published" && sameHost(e, event));
+  const org = event.orgId
+    ? organizations.find((o) => o.id === event.orgId)
+    : null;
+  const hostUser = event.hostUserId
+    ? users.find((u) => u.id === event.hostUserId)
+    : null;
+  const verified = org
+    ? org.verified
+    : Boolean(hostUser && hostUser.phoneVerified);
+  const hostEvents = events.filter(
+    (e) => e.status === "published" && sameHost(e, event),
+  );
   const liked = Boolean(user && user.likes.includes(event.id));
   const myTicket = user
-    ? tickets.find((t) => t.userId === user.id && t.eventId === event.id && t.status === "confirmed")
+    ? tickets.find(
+        (t) =>
+          t.userId === user.id &&
+          t.eventId === event.id &&
+          t.status === "confirmed",
+      )
     : null;
 
   /* Reviews of the host's past events ("past editions"). */
@@ -94,15 +114,24 @@ function EventDetails({
   let toReview = null;
   if (user) {
     const attended = tickets.filter(
-      (t) => t.userId === user.id && t.status === "confirmed" && pastIds.includes(t.eventId),
+      (t) =>
+        t.userId === user.id &&
+        t.status === "confirmed" &&
+        pastIds.includes(t.eventId),
     );
-    const notReviewed = attended.find((t) => !reviews.some((r) => r.userId === user.id && r.eventId === t.eventId));
-    if (notReviewed) toReview = events.find((e) => e.id === notReviewed.eventId);
+    const notReviewed = attended.find(
+      (t) =>
+        !reviews.some((r) => r.userId === user.id && r.eventId === t.eventId),
+    );
+    if (notReviewed)
+      toReview = events.find((e) => e.id === notReviewed.eventId);
   }
 
   /* "You might also like": same category first, then the soonest events. */
   const similar = events
-    .filter((e) => e.id !== event.id && e.status === "published" && isUpcoming(e))
+    .filter(
+      (e) => e.id !== event.id && e.status === "published" && isUpcoming(e),
+    )
     .sort((a, b) => {
       const aSame = a.category === event.category ? 0 : 1;
       const bSame = b.category === event.category ? 0 : 1;
@@ -117,7 +146,10 @@ function EventDetails({
       return;
     }
     if (user.role === "org" || user.role === "admin") {
-      showToast("Organization and admin accounts can't book tickets. Sign in as an attendee.", "error");
+      showToast(
+        "Organization and admin accounts can't book tickets. Sign in as an attendee.",
+        "error",
+      );
       return;
     }
     navigate("/checkout/" + event.id + "/" + qty);
@@ -133,7 +165,9 @@ function EventDetails({
     showToast("Link copied, share it with your friends!");
   };
 
-  const countdown = isUpcoming(event) ? " · " + formatCountdown(eventStart(event)) : "";
+  const countdown = isUpcoming(event)
+    ? " · " + formatCountdown(eventStart(event))
+    : "";
   const canBook = status === "on_sale" || status === "almost_full";
 
   return (
@@ -149,7 +183,9 @@ function EventDetails({
         <div className="detail-top">
           <div className="detail-cover" style={coverStyle(event)}>
             <span className="tag tag-dark">{event.category}</span>
-            {event.status === "draft" && <span className="tag tag-dark">Draft · only you can see it</span>}
+            {event.status === "draft" && (
+              <span className="tag tag-dark">Draft · only you can see it</span>
+            )}
           </div>
 
           <div className="detail-info">
@@ -166,10 +202,12 @@ function EventDetails({
             ></HostCard>
             <ul className="detail-facts">
               <li>
-                <Icon name="calendar" size={16}></Icon> {formatLongDate(event.date)}
+                <Icon name="calendar" size={16}></Icon>{" "}
+                {formatLongDate(event.date)}
               </li>
               <li>
-                <Icon name="clock" size={16}></Icon> {formatTime(event.startTime)} – {formatTime(event.endTime)}
+                <Icon name="clock" size={16}></Icon>{" "}
+                {formatTime(event.startTime)} – {formatTime(event.endTime)}
               </li>
               <li>
                 <Icon name="pin" size={16}></Icon> {event.venue}
@@ -202,26 +240,31 @@ function EventDetails({
           onWrite={toReview ? () => setReviewOpen(true) : null}
         ></PastReviews>
 
-        <section className="detail-section">
-          <h2>You might also like</h2>
-          <EventGrid
-            events={similar}
-            likes={user ? user.likes : []}
-            onToggleLike={user ? onToggleLike : null}
-            emptyTitle="No other events right now"
-          ></EventGrid>
-        </section>
+        <SimilarEvents
+          event={event}
+          events={events}
+          fallback={similar}
+          user={user}
+          onToggleLike={onToggleLike}
+        ></SimilarEvents>
       </main>
 
       {canBook && (
-        <MobileBookBar qty={qty} total={minPrice(event) * qty} disabled={false} onBook={book}></MobileBookBar>
+        <MobileBookBar
+          qty={qty}
+          total={minPrice(event) * qty}
+          disabled={false}
+          onBook={book}
+        ></MobileBookBar>
       )}
 
       {reviewOpen && toReview && (
         <WriteReviewModal
           event={toReview}
           onClose={() => setReviewOpen(false)}
-          onSubmit={(rating, tags, text) => onAddReview(toReview.id, rating, tags, text)}
+          onSubmit={(rating, tags, text) =>
+            onAddReview(toReview.id, rating, tags, text)
+          }
         ></WriteReviewModal>
       )}
     </div>
