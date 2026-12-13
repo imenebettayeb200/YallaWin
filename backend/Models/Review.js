@@ -41,7 +41,9 @@ const reviewSchema = new Schema({
     type: Date,
     default: Date.now,
   },
-});
+},
+{ strict: false }, // also keep the extra fields the frontend sends
+);
 
 const Review = mongoose.model("Review", reviewSchema);
 module.exports = Review;

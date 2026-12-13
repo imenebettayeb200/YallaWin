@@ -31,7 +31,9 @@ const settingSchema = new Schema({
     type: Number,
     default: 10,
   },
-});
+},
+{ strict: false }, // also keep the extra fields the frontend sends
+);
 
 const Setting = mongoose.model("Setting", settingSchema);
 module.exports = Setting;

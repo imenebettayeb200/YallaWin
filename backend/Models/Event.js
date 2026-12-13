@@ -29,7 +29,7 @@ const tierSchema = new Schema(
       default: 0,
     },
   },
-  { _id: false },
+  { _id: false, strict: false },
 );
 
 // Same fields as the "events" list in the frontend (src/Data.js).
@@ -73,7 +73,7 @@ const eventSchema = new Schema({
   },
   date: {
     type: Date,
-    required: true,
+    required: false,
   },
   startTime: {
     type: String,
@@ -115,7 +115,9 @@ const eventSchema = new Schema({
     type: Date,
     default: Date.now,
   },
-});
+},
+{ strict: false }, // also keep the extra fields the frontend sends
+);
 
 const Event = mongoose.model("Event", eventSchema);
 module.exports = Event;

@@ -7,6 +7,7 @@ const {
   getOneTicket,
   postTicket,
   cancelTicket,
+  putTicket,
   deleteTicket,
 } = require("../Controllers/ticketController");
 const isAuth = require("../Middleware/isAuth");
@@ -17,6 +18,7 @@ ticketRoute.get("/tickets/user/:userId", isAuth, isAutho(["user", "admin"]), get
 ticketRoute.get("/tickets/event/:eventId", isAuth, isAutho(["user", "org", "admin"]), getEventTickets);
 ticketRoute.get("/tickets/:id", isAuth, isAutho(["user", "org", "admin"]), getOneTicket);
 ticketRoute.post("/tickets", isAuth, isAutho(["user"]), postTicket);
-ticketRoute.put("/tickets/:id/cancel", isAuth, isAutho(["user", "admin"]), cancelTicket);
+ticketRoute.put("/tickets/:id/cancel", isAuth, isAutho(["user", "org", "admin"]), cancelTicket);
+ticketRoute.put("/tickets/:id", isAuth, isAutho(["user", "org", "admin"]), putTicket);
 ticketRoute.delete("/tickets/:id", isAuth, isAutho(["admin"]), deleteTicket);
 module.exports = ticketRoute;

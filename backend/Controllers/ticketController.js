@@ -90,6 +90,7 @@ const postTicket = async (request, response) => {
     }
     const fee = tier.price > 0 ? serviceFee * qty : 0;
     const newTicket = new Ticket({
+      ...(booking._id ? { _id: booking._id } : {}),
       userId: request.user.id,
       eventId: foundEvent._id,
       tierId: tier.id,
@@ -142,6 +143,18 @@ const cancelTicket = async (req, res) => {
   }
 };
 
+// Door check-in. Body: { checkedIn, checkedInAt }
+const putTicket = async (req, res) => {
+  const id = req.params.id;
+  const ticket = req.body;
+  try {
+    await Ticket.findByIdAndUpdate(id, ticket);
+    res.status(200).json({ msg: "update success" });
+  } catch (error) {
+    res.status(500).json({ msg: "error on updating ticket" });
+  }
+};
+
 const deleteTicket = async (req, res) => {
   const id = req.params.id;
   try {
@@ -159,5 +172,6 @@ module.exports = {
   getOneTicket,
   postTicket,
   cancelTicket,
+  putTicket,
   deleteTicket,
 };

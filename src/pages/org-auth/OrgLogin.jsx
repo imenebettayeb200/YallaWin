@@ -18,7 +18,7 @@ function OrgLogin({ user, onLogin }) {
 
   if (user) return <Navigate to={homePathFor(user)} replace></Navigate>;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const newErrors = {};
     if (!organizationId.trim()) newErrors.organizationId = "Enter your OrganizationID.";
@@ -27,7 +27,7 @@ function OrgLogin({ user, onLogin }) {
     setError("");
     if (Object.keys(newErrors).length > 0) return;
 
-    const problem = onLogin(organizationId, password, true);
+    const problem = await onLogin(organizationId, password, true);
     if (problem) setError(problem);
     else navigate("/verify");
   };

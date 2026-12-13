@@ -19,7 +19,7 @@ function Login({ user, onLogin }) {
 
   if (user) return <Navigate to={homePathFor(user)} replace></Navigate>;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const newErrors = {};
     if (!isValidEmail(email)) newErrors.email = "Enter a valid email address.";
@@ -28,7 +28,7 @@ function Login({ user, onLogin }) {
     setError("");
     if (Object.keys(newErrors).length > 0) return;
 
-    const problem = onLogin(email, password, false);
+    const problem = await onLogin(email, password, false);
     if (problem) setError(problem);
     else navigate("/verify");
   };

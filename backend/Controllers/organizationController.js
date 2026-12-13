@@ -32,9 +32,11 @@ const getOneOrganization = async (req, res) => {
 const postOrganization = async (request, response) => {
   const organization = request.body;
   try {
-    const foundOrganization = await Organization.findOne({
-      organizationId: organization.organizationId,
-    });
+    const foundOrganization = organization.organizationId
+      ? await Organization.findOne({
+          organizationId: organization.organizationId,
+        })
+      : null;
     if (foundOrganization) {
       response.status(400).json({ msg: "Organization already exist" });
     } else {

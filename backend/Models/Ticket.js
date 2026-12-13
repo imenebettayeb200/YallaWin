@@ -56,11 +56,21 @@ const ticketSchema = new Schema({
     type: String,
     default: "confirmed",
   },
+  checkedIn: {
+    type: Boolean,
+    default: false,
+  },
+  checkedInAt: {
+    type: String,
+    default: null,
+  },
   date: {
     type: Date,
     default: Date.now,
   },
-});
+},
+{ strict: false }, // also keep the extra fields the frontend sends
+);
 
 const Ticket = mongoose.model("Ticket", ticketSchema);
 module.exports = Ticket;

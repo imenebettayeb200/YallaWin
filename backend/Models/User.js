@@ -77,7 +77,9 @@ const userSchema = new Schema({
     type: Date,
     default: Date.now,
   },
-});
+},
+{ strict: false }, // also keep the extra fields the frontend sends
+);
 
 const User = mongoose.model("User", userSchema);
 module.exports = User;

@@ -28,12 +28,13 @@ const postPayout = async (request, response) => {
     const gross = Number(payout.gross);
     const fee = Math.round(gross * feeRate);
     const newPayout = new Payout({
+      ...(payout._id ? { _id: payout._id } : {}),
       orgId: payout.orgId,
       eventIds: payout.eventIds,
       gross: gross,
       fee: fee,
       net: gross - fee,
-      status: "pending",
+      status: "processing",
     });
     await newPayout.save();
     response
@@ -45,7 +46,7 @@ const postPayout = async (request, response) => {
   }
 };
 
-// Admin: change the status ("processing", "paid"...)
+// Admin: change the status ("paid")
 const putPayout = async (req, res) => {
   const id = req.params.id;
   const payout = req.body;

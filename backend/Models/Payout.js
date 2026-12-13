@@ -35,7 +35,9 @@ const payoutSchema = new Schema({
     type: Date,
     default: Date.now,
   },
-});
+},
+{ strict: false }, // also keep the extra fields the frontend sends
+);
 
 const Payout = mongoose.model("Payout", payoutSchema);
 module.exports = Payout;

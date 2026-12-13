@@ -44,7 +44,7 @@ The token holds `{ id, role }` (read it with `jwtDecode`, like `UserRole.jsx` in
 | GET | `/users` | 🔒 admin | All users |
 | GET | `/users/:id` | 🔒 user, org, admin | One user (profile) |
 | PUT | `/users/:id` | 🔒 user, org, admin | Update profile / admin suspends (`{ status: "suspended" }`) |
-| DELETE | `/users/:id` | 🔒 admin | Delete a user |
+| DELETE | `/users/:id` | 🔒 user, org, admin | Delete a user (users can only delete their own account) |
 | GET | `/organizations` | everyone | All organizations |
 | GET | `/organizations/:id` | everyone | One organization |
 | POST | `/organizations` | everyone | Apply as an organization (starts `pending`) |
@@ -60,7 +60,8 @@ The token holds `{ id, role }` (read it with `jwtDecode`, like `UserRole.jsx` in
 | GET | `/tickets/user/:userId` | 🔒 user, admin | "Going To" list |
 | GET | `/tickets/event/:eventId` | 🔒 user, org, admin | Sales of one event |
 | GET | `/tickets/:id` | 🔒 user, org, admin | One ticket |
-| PUT | `/tickets/:id/cancel` | 🔒 user, admin | Cancel, spots go back to the tier |
+| PUT | `/tickets/:id/cancel` | 🔒 user, org, admin | Cancel, spots go back to the tier |
+| PUT | `/tickets/:id` | 🔒 user, org, admin | Door check-in: `{ checkedIn, checkedInAt }` |
 | GET | `/tickets` | 🔒 admin | All bookings |
 | DELETE | `/tickets/:id` | 🔒 admin | Delete |
 | GET | `/reviews` | everyone | All reviews. Filter: `?eventId=` |
@@ -70,7 +71,7 @@ The token holds `{ id, role }` (read it with `jwtDecode`, like `UserRole.jsx` in
 | DELETE | `/reviews/:id` | 🔒 admin | Delete |
 | GET | `/payouts` | 🔒 org, admin | Filter: `?orgId=` |
 | POST | `/payouts` | 🔒 org | `{ orgId, eventIds, gross }` (5% platform fee taken) |
-| PUT | `/payouts/:id` | 🔒 admin | `{ status: "processing" \| "paid" }` |
+| PUT | `/payouts/:id` | 🔒 admin | `{ status: "paid" }` (new payouts start as `processing`) |
 | GET | `/settings` | everyone | Site settings (fees, announcement) |
 | PUT | `/settings` | 🔒 admin | Update |
 
@@ -80,6 +81,15 @@ The token holds `{ id, role }` (read it with `jwtDecode`, like `UserRole.jsx` in
 - Payout fee = `gross × platformFeeRate` (5%).
 - A suspended account cannot sign in.
 
+## Connected to the frontend
+`src/api.js` (axios, like the course) does every call. `src/App.jsx` loads the lists from the API when the backend is running and sends each change (booking, review, event, admin action...) with `send()`.
+If the backend is not running, the frontend uses the demo data of `Data.js` like before.
+- The frontend's own ids are kept (`evt-...`, `YW-1234`), so the links stay the same.
+- The schemas use `{ strict: false }` so the extra fields the pages save (`twoStep`, `salesOpen`, `checkedIn`...) are not lost.
+- Photos uploaded in the pages are sent as text, so `express.json` accepts up to 10 MB.
+- With the backend, new organizations are approved by the admin (`/admin/organizations`), not by the demo timer.
+- "Forgot password" still only works with the demo data (the backend has no reset route).
+
 ## Notes for the team
 - Like the course code, passwords are compared in plain text (`password` field). The AI seed (`ai/scripts/seed_atlas.py`) writes `passwordHash` instead, so seeded users can't sign in through this backend until we agree on one way.
-- MongoDB returns `_id` (not `id`): when the front end switches from `Data.js` to the API, use `event._id`, `user._id`...
+- MongoDB returns `_id`; `api.js` turns it into `id` for the pages.

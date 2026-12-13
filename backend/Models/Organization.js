@@ -9,7 +9,7 @@ const organizationSchema = new Schema({
   },
   organizationId: {
     type: String,
-    required: true,
+    default: null,
   },
   name: {
     type: String,
@@ -101,7 +101,9 @@ const organizationSchema = new Schema({
     type: Date,
     default: Date.now,
   },
-});
+},
+{ strict: false }, // also keep the extra fields the frontend sends
+);
 
 const Organization = mongoose.model("Organization", organizationSchema);
 module.exports = Organization;

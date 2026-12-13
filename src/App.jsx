@@ -12,6 +12,7 @@ import {
   todayIso,
 } from "./utils";
 import { sendInteraction } from "./ai";
+import * as api from "./api";
 import Toast from "./components/common/Toast";
 import DashboardLayout from "./components/layout/DashboardLayout";
 import Home from "./pages/Home";
@@ -57,8 +58,11 @@ import AdminSettings from "./pages/admin/AdminSettings";
  *
  * The first values come from Data.js. A useEffect saves every change in the
  * browser (localStorage) so a refresh does not lose your bookings.
- * To connect a database later: load the lists with fetch() in a useEffect and
- * send each change to the API inside the functions below.
+ *
+ * Database: when the backend (folder /backend, http://localhost:8088) is running,
+ * the lists are loaded from MongoDB (see api.js) and every function below also
+ * sends its change to the API with send(). If the backend is not running,
+ * nothing changes: the app works with the demo data of Data.js like before.
  */
 
 const STORAGE_KEY = "yallawin-data-v3";
@@ -140,6 +144,9 @@ function App() {
   /* Small message at the bottom of the screen ("Review posted"...). */
   const [toast, setToast] = useState(null);
 
+  /* true when the backend answered: the data comes from MongoDB. */
+  const [online, setOnline] = useState(false);
+
   /* Save everything in the browser after each change. */
   useEffect(() => {
     const data = {
@@ -180,6 +187,98 @@ function App() {
     setToast({ text: text, type: type || "success", id: Date.now() });
   };
 
+  /* ------------------------- database ------------------------- */
+
+  /* Sends one change to the backend (only when it is running). request = () => api.something(...) */
+  const send = (request) => {
+    if (!online) return;
+    request().catch((error) => {
+      const msg =
+        error.response && error.response.data && error.response.data.msg;
+      showToast(msg || "Could not save to the server.", "error");
+    });
+  };
+
+  /* Loads the data of the signed-in account: tickets, and everything for the admin. */
+  const loadAccount = (userId) => {
+    api
+      .getUser(userId)
+      .then((me) => {
+        setUsers((list) => [...list.filter((u) => u.id !== me.id), me]);
+        if (me.role === "admin") {
+          api.getUsers().then(setUsers);
+          api.getTickets().then(setTickets);
+          api.getPayouts().then(setPayouts);
+          return;
+        }
+        if (me.role === "org") api.getPayouts(me.orgId).then(setPayouts);
+        /* My bookings + the sales of the events I host. */
+        api.getEvents().then((allEvents) => {
+          const hosted = allEvents.filter((e) =>
+            me.role === "org" ? e.orgId === me.orgId : e.hostUserId === me.id,
+          );
+          const requests = hosted.map((e) => api.getEventTickets(e.id));
+          if (me.role === "user") requests.push(api.getUserTickets(me.id));
+          Promise.all(requests).then((lists) => {
+            const all = lists.flat();
+            setTickets(
+              all.filter((t, i) => all.findIndex((x) => x.id === t.id) === i),
+            );
+          });
+        });
+      })
+      .catch(() => {
+        /* Token expired or account deleted: sign out. */
+        api.saveToken(null);
+        setCurrentUserId(null);
+      });
+  };
+
+  /* Loads everything from MongoDB. If the backend is not running, Data.js stays. */
+  const loadAll = () => {
+    Promise.all([
+      api.getEvents(),
+      api.getOrganizations(),
+      api.getReviews(),
+      api.getSettings(),
+    ])
+      .then(([dbEvents, dbOrganizations, dbReviews, dbSettings]) => {
+        setEvents(dbEvents);
+        setOrganizations(dbOrganizations);
+        setReviews(dbReviews);
+        setSettings({ ...Data.siteSettings, ...dbSettings });
+        setOnline(true);
+        if (api.getToken() && currentUserId) {
+          /* Still signed in: keep the account on screen while it reloads. */
+          setUsers((list) => list.filter((u) => u.id === currentUserId));
+          loadAccount(currentUserId);
+        } else {
+          setUsers([]);
+          setTickets([]);
+          setPayouts([]);
+          setCurrentUserId(null);
+        }
+      })
+      .catch(() => {
+        /* Backend not running: keep the demo data. */
+      });
+  };
+
+  useEffect(() => {
+    loadAll();
+  }, []);
+
+  /* Saves the token and opens the session. */
+  const finishLogin = (userId, token) => {
+    if (token) {
+      api.saveToken(token);
+      loadAccount(userId);
+    }
+    setCurrentUserId(userId);
+    setPendingLogin(null);
+    showToast("Welcome back!");
+  };
+
   /* Adds a line to the admin activity log (newest first, the 40 last ones are kept). */
   const logAction = (text, icon) => {
     const entry = {
@@ -193,8 +292,8 @@ function App() {
 
   /* ------------------------- accounts ------------------------- */
 
-  /* Step 1 of sign in. identifier = email (or OrganizationID when asOrg). Returns an error or "". */
-  const login = (identifier, password, asOrg) => {
+  /* Step 1 of sign in with the demo data (backend not running). Returns an error or "". */
+  const loginLocal = (identifier, password, asOrg) => {
     const value = identifier.trim().toLowerCase();
     let found = null;
     if (asOrg) {
@@ -239,14 +338,58 @@ function App() {
     return "";
   };
 
+  /* Step 1 of sign in. identifier = email (or OrganizationID when asOrg).
+     Asks the backend (POST /api/signIn). Returns (a promise of) an error or "". */
+  const login = async (identifier, password, asOrg) => {
+    if (!online) return loginLocal(identifier, password, asOrg);
+    const value = asOrg ? identifier.trim() : identifier.trim().toLowerCase();
+    let result;
+    try {
+      result = await api.signIn(value, password);
+    } catch (error) {
+      if (!error.response)
+        return "Cannot reach the server. Is the backend running?";
+      if (error.response.status === 403)
+        return "This account is suspended. Contact support@yallawin.tn.";
+      return asOrg
+        ? "Incorrect OrganizationID or password."
+        : "Incorrect email or password.";
+    }
+    const found = result.user;
+    if (asOrg) {
+      const org = organizations.find((o) => o.id === found.orgId);
+      if (!org) return "Incorrect OrganizationID or password.";
+      if (org.status === "pending")
+        return "Your application is still under review. We will email your OrganizationID once it is approved.";
+      if (org.status === "suspended")
+        return "This organization is suspended. Contact support@yallawin.tn.";
+      if (org.status === "rejected")
+        return "This application was not approved. Contact support@yallawin.tn.";
+      if (org.status === "deactivated")
+        return "This organization was deactivated. Contact support@yallawin.tn to reopen it.";
+    }
+    setUsers((list) => [...list.filter((u) => u.id !== found.id), found]);
+    /* Two-step verification switched off in the settings: sign in right away. */
+    if (found.twoStep === false) {
+      finishLogin(found.id, result.token);
+      return "";
+    }
+    setPendingLogin({
+      userId: found.id,
+      email: found.email,
+      role: found.role,
+      code: makeCode(),
+      token: result.token,
+    });
+    return "";
+  };
+
   /* Step 2 of sign in: check the 6-digit code. Returns an error or "". */
   const verifyCode = (code) => {
     if (!pendingLogin) return "Your sign-in expired. Please sign in again.";
     if (code !== pendingLogin.code)
       return "Incorrect code. Check the demo inbox and try again.";
-    setCurrentUserId(pendingLogin.userId);
-    setPendingLogin(null);
-    showToast("Welcome back!");
+    finishLogin(pendingLogin.userId, pendingLogin.token);
     return "";
   };
 
@@ -259,11 +402,16 @@ function App() {
   };
 
   const logout = () => {
+    api.saveToken(null);
+    if (online) {
+      setTickets([]);
+      setPayouts([]);
+    }
     setCurrentUserId(null);
     showToast("You are signed out.");
   };
 
-  /* Creates an attendee account and signs in. Returns an error or "". */
+  /* Creates an attendee account and signs in. Returns (a promise of) an error or "". */
   const register = (form) => {
     const email = form.email.trim().toLowerCase();
     if (users.some((u) => u.email === email))
@@ -283,14 +431,34 @@ function App() {
       orgId: null,
       createdAt: todayIso(),
     };
+    if (online) return registerOnline(newUser);
     setUsers([...users, newUser]);
     setCurrentUserId(newUser.id);
     showToast("Welcome to YallaWin, " + newUser.firstName + "!");
     return "";
   };
 
+  /* Same as register, with the backend: POST /api/users then POST /api/signIn. */
+  const registerOnline = async (newUser) => {
+    try {
+      await api.addUser(newUser);
+      const result = await api.signIn(newUser.email, newUser.password);
+      api.saveToken(result.token);
+      setUsers((list) => [...list, result.user]);
+      setTickets([]);
+      setCurrentUserId(result.user.id);
+      showToast("Welcome to YallaWin, " + newUser.firstName + "!");
+      return "";
+    } catch (error) {
+      if (error.response && error.response.status === 400)
+        return "An account with this email already exists.";
+      return "Cannot reach the server. Is the backend running?";
+    }
+  };
+
   const updateUser = (userId, changes) => {
     setUsers(users.map((u) => (u.id === userId ? { ...u, ...changes } : u)));
+    send(() => api.updateUser(userId, changes));
   };
 
   /* Returns an error or "". */
@@ -352,7 +520,8 @@ function App() {
   /* Heart button: add or remove the event from the user's liked list. */
   const toggleLike = (eventId) => {
     if (!user) return;
-    const likes = user.likes.includes(eventId)
+    const liked = user.likes.includes(eventId);
+    const likes = liked
       ? user.likes.filter((id) => id !== eventId)
       : [...user.likes, eventId];
     updateUser(user.id, { likes: likes });
@@ -382,14 +551,20 @@ function App() {
       })),
       status: status,
     };
-    if (exists) setEvents(events.map((e) => (e.id === event.id ? clean : e)));
-    else setEvents([...events, clean]);
+    if (exists) {
+      setEvents(events.map((e) => (e.id === event.id ? clean : e)));
+      send(() => api.updateEvent(clean.id, clean));
+    } else {
+      setEvents([...events, clean]);
+      send(() => api.addEvent(clean));
+    }
     showToast(publish ? "Event published 🎉" : "Draft saved.");
   };
 
   /* Small change on an event (for example salesOpen: false to pause ticket sales). */
   const updateEvent = (eventId, changes, message) => {
     setEvents(events.map((e) => (e.id === eventId ? { ...e, ...changes } : e)));
+    send(() => api.updateEvent(eventId, changes));
     if (message) showToast(message);
   };
 
@@ -408,6 +583,7 @@ function App() {
       createdAt: todayIso(),
     };
     setEvents([...events, copy]);
+    send(() => api.addEvent(copy));
     showToast("Copy created as a draft.");
     return copy.id;
   };
@@ -433,6 +609,16 @@ function App() {
           : e,
       ),
     );
+    const toCancel = tickets.filter(
+      (t) => t.eventId === eventId && t.status === "confirmed",
+    );
+    send(async () => {
+      for (const t of toCancel) await api.cancelTicket(t.id);
+      await api.updateEvent(eventId, {
+        status: "cancelled",
+        tiers: event.tiers.map((t) => ({ ...t, sold: 0 })),
+      });
+    });
     logAction(
       event.title + " was cancelled by its host (all buyers refunded)",
       "x",
@@ -470,6 +656,9 @@ function App() {
         t.id === ticket.id ? { ...t, checkedIn: true, checkedInAt: time } : t,
       ),
     );
+    send(() =>
+      api.updateTicket(ticket.id, { checkedIn: true, checkedInAt: time }),
+    );
     showToast(
       "✔ #" +
         ticket.id +
@@ -505,7 +694,14 @@ function App() {
           : e,
       ),
     );
+    send(() =>
+      api.updateOrganization(orgId, { status: "deactivated", verified: false }),
+    );
+    events
+      .filter((e) => e.orgId === orgId && e.status === "published")
+      .forEach((e) => send(() => api.updateEvent(e.id, { status: "draft" })));
     logAction(org.name + " deactivated its organization", "building");
+    api.saveToken(null);
     setCurrentUserId(null);
     showToast("Organization deactivated. We're sad to see you go.");
   };
@@ -519,12 +715,15 @@ function App() {
     setReviews(
       reviews.map((r) => (r.userId === userId ? { ...r, userId: null } : r)),
     );
+    send(() => api.deleteUser(userId));
+    api.saveToken(null);
     setCurrentUserId(null);
     showToast("Your account was deleted.");
   };
 
   const deleteEvent = (eventId) => {
     setEvents(events.filter((e) => e.id !== eventId));
+    send(() => api.deleteEvent(eventId));
     showToast("Event deleted.");
   };
 
@@ -552,6 +751,7 @@ function App() {
       date: todayIso(),
     };
     setTickets([...tickets, ticket]);
+    send(() => api.addTicket(ticket));
     setEvents(
       events.map((e) =>
         e.id === event.id
@@ -589,6 +789,7 @@ function App() {
           : e,
       ),
     );
+    send(() => api.cancelTicket(ticketId));
     showToast("Booking cancelled. You will be refunded in 3 to 5 days.");
   };
 
@@ -607,6 +808,7 @@ function App() {
       date: todayIso(),
     };
     setReviews([review, ...reviews]);
+    send(() => api.addReview(review));
     showToast("Thanks for your review!");
   };
 
@@ -618,6 +820,7 @@ function App() {
           : r,
       ),
     );
+    send(() => api.replyReview(reviewId, text.trim()));
     showToast("Reply posted.");
   };
 
@@ -627,6 +830,7 @@ function App() {
     setOrganizations(
       organizations.map((o) => (o.id === orgId ? { ...o, ...changes } : o)),
     );
+    send(() => api.updateOrganization(orgId, changes));
   };
 
   /* "Apply to get verified": creates the admin account + the organization (status "pending"). */
@@ -654,7 +858,9 @@ function App() {
       ownerId: userId,
       status: "pending",
       verified: false,
-      reviewDueAt: Date.now() + Data.demoReviewSeconds * 1000,
+      /* With the backend, the admin approves it (usually 24-48h). Without it, the demo approves it alone. */
+      reviewDueAt:
+        Date.now() + (online ? 48 * 3600 : Data.demoReviewSeconds) * 1000,
       submittedAt: Date.now(),
       type: info.type,
       city: info.city.trim(),
@@ -668,11 +874,17 @@ function App() {
     };
     setUsers([...users, admin]);
     setOrganizations([...organizations, org]);
+    send(async () => {
+      await api.addUser(admin);
+      await api.addOrganization(org);
+    });
     return org;
   };
 
   /* The (simulated) trust team approves the application and gives an OrganizationID. */
   const approveOrganization = (orgId) => {
+    /* With the backend, only the admin approves (in /admin/organizations). */
+    if (online && (!user || user.role !== "admin")) return;
     const org = organizations.find((o) => o.id === orgId);
     const slug =
       org.name
@@ -701,6 +913,7 @@ function App() {
       date: todayIso(),
     };
     setPayouts([payout, ...payouts]);
+    send(() => api.addPayout(payout));
     const orgName =
       (organizations.find((o) => o.id === orgId) || {}).name ||
       "an organization";
@@ -713,6 +926,12 @@ function App() {
 
   /* Puts back the original demo data from Data.js. */
   const resetDemoData = () => {
+    /* With the backend, the database is the real data: reload it instead. */
+    if (online) {
+      loadAll();
+      showToast("Data reloaded from the database.");
+      return;
+    }
     setUsers(Data.users);
     setOrganizations(Data.organizations);
     setEvents(Data.events);
@@ -752,6 +971,7 @@ function App() {
     setTickets(
       tickets.map((t) => (t.userId === userId ? { ...t, userId: null } : t)),
     );
+    send(() => api.deleteUser(userId));
     logAction("Deleted the account of " + name, "trash");
     showToast("Account deleted.");
   };
@@ -796,6 +1016,7 @@ function App() {
         e.id === eventId ? { ...e, featured: !e.featured } : e,
       ),
     );
+    send(() => api.updateEvent(eventId, { featured: !event.featured }));
     logAction(
       (event.featured ? "Unpinned " : "Featured ") + event.title,
       "sparkle",
@@ -811,6 +1032,7 @@ function App() {
     setEvents(
       events.map((e) => (e.id === eventId ? { ...e, status: status } : e)),
     );
+    send(() => api.updateEvent(eventId, { status: status }));
     logAction(
       (status === "published" ? "Published " : "Hid ") + event.title,
       "calendar",
@@ -836,6 +1058,7 @@ function App() {
   const deleteReview = (reviewId) => {
     const review = reviews.find((r) => r.id === reviewId);
     setReviews(reviews.filter((r) => r.id !== reviewId));
+    send(() => api.deleteReview(reviewId));
     logAction("Removed a review by " + review.authorName, "message");
     showToast("Review removed.");
   };
@@ -848,6 +1071,9 @@ function App() {
         p.id === payoutId ? { ...p, status: "paid", paidAt: todayIso() } : p,
       ),
     );
+    send(() =>
+      api.updatePayout(payoutId, { status: "paid", paidAt: todayIso() }),
+    );
     logAction(
       "Paid " + payout.net + " TND to " + (org ? org.name : "an organization"),
       "payouts",
@@ -857,6 +1083,7 @@ function App() {
 
   const updateSettings = (changes, message) => {
     setSettings({ ...settings, ...changes });
+    send(() => api.updateSettings(changes));
     logAction(message || "Updated the site settings", "sliders");
     showToast("Settings saved.");
   };

@@ -25,7 +25,7 @@ function Register({ user, onRegister }) {
     setForm({ ...form, [key]: value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const newErrors = {};
     if (form.firstName.trim().length < 2) newErrors.firstName = "Enter your first name.";
@@ -38,7 +38,7 @@ function Register({ user, onRegister }) {
     setError("");
     if (Object.keys(newErrors).length > 0) return;
 
-    const problem = onRegister(form);
+    const problem = await onRegister(form);
     if (problem) setError(problem);
     else navigate("/");
   };

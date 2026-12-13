@@ -63,6 +63,9 @@ const putUser = async (req, res) => {
 
 const deleteUser = async (req, res) => {
   const id = req.params.id;
+  if (req.user.role !== "admin" && req.user.id !== id) {
+    return res.status(403).json({ msg: "You can only delete your own account" });
+  }
   try {
     await User.findByIdAndDelete(id);
     res.status(200).json({ msg: "delete done" });

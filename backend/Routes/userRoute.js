@@ -15,6 +15,6 @@ userRoute.get("/users", isAuth, isAutho(["admin"]), getUsers);
 userRoute.get("/users/:id", isAuth, isAutho(["user", "org", "admin"]), getOneUser);
 userRoute.post("/users", postUser);
 userRoute.put("/users/:id", isAuth, isAutho(["user", "org", "admin"]), putUser);
-userRoute.delete("/users/:id", isAuth, isAutho(["admin"]), deleteUser);
+userRoute.delete("/users/:id", isAuth, isAutho(["user", "org", "admin"]), deleteUser);
 userRoute.post("/signIn", signIn);
 module.exports = userRoute;
